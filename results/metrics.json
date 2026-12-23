@@ -1,0 +1,314 @@
+{
+ "gauges": 830,
+ "test_winters": [
+  2014,
+  2025
+ ],
+ "cases": 156976,
+ "all": {
+  "cases": 156976,
+  "model": 8.4958,
+  "usual": 10.5876,
+  "better_by": 0.198,
+  "range": [
+   0.115,
+   0.271
+  ]
+ },
+ "against_today": {
+  "cases": 156976,
+  "model": 8.4958,
+  "today": 31.2482,
+  "better_by": 0.728,
+  "range": [
+   0.69,
+   0.757
+  ]
+ },
+ "own_settings": {
+  "cases": 156976,
+  "own": 8.4557,
+  "usual": 10.5876,
+  "better_by": 0.201,
+  "range": [
+   0.105,
+   0.286
+  ]
+ },
+ "dry_start": {
+  "cases": 45600,
+  "model": 10.4946,
+  "usual": 11.4321,
+  "better_by": 0.082,
+  "range": [
+   -0.145,
+   0.217
+  ]
+ },
+ "east": {
+  "cases": 35872,
+  "model": 8.7865,
+  "usual": 12.2333,
+  "better_by": 0.282,
+  "range": [
+   0.196,
+   0.352
+  ]
+ },
+ "east_dry_start": {
+  "cases": 12444,
+  "model": 10.9755,
+  "usual": 14.2084,
+  "better_by": 0.228,
+  "range": [
+   0.013,
+   0.346
+  ]
+ },
+ "very_dry_start": {
+  "cases": 10616,
+  "model": 11.6554,
+  "usual": 14.0513,
+  "better_by": 0.171,
+  "range": [
+   -0.061,
+   0.287
+  ]
+ },
+ "east_very_dry_start": {
+  "cases": 3092,
+  "model": 11.6368,
+  "usual": 17.4005,
+  "better_by": 0.331,
+  "range": [
+   0.143,
+   0.438
+  ]
+ },
+ "by_date": {
+  "1 November": {
+   "cases": 39244,
+   "model": 12.7864,
+   "usual": 15.5662,
+   "better_by": 0.179,
+   "range": [
+    0.04,
+    0.288
+   ]
+  },
+  "1 December": {
+   "cases": 39244,
+   "model": 9.86,
+   "usual": 11.976,
+   "better_by": 0.177,
+   "range": [
+    0.091,
+    0.254
+   ]
+  },
+  "1 January": {
+   "cases": 39244,
+   "model": 6.5877,
+   "usual": 8.6915,
+   "better_by": 0.242,
+   "range": [
+    0.115,
+    0.353
+   ]
+  },
+  "1 February": {
+   "cases": 39244,
+   "model": 4.7489,
+   "usual": 6.1166,
+   "better_by": 0.224,
+   "range": [
+    0.109,
+    0.332
+   ]
+  }
+ },
+ "by_level": {
+  "q20": {
+   "cases": 39244,
+   "model": 11.3197,
+   "usual": 14.103,
+   "better_by": 0.197,
+   "range": [
+    0.1,
+    0.275
+   ]
+  },
+  "q30": {
+   "cases": 39244,
+   "model": 11.7889,
+   "usual": 14.5489,
+   "better_by": 0.19,
+   "range": [
+    0.095,
+    0.269
+   ]
+  },
+  "q50": {
+   "cases": 39244,
+   "model": 7.7395,
+   "usual": 9.6707,
+   "better_by": 0.2,
+   "range": [
+    0.119,
+    0.282
+   ]
+  },
+  "q70": {
+   "cases": 39244,
+   "model": 3.1349,
+   "usual": 4.0277,
+   "better_by": 0.222,
+   "range": [
+    0.165,
+    0.293
+   ]
+  }
+ },
+ "slow_rivers": {
+  "cases": 46832,
+  "model": 9.5911,
+  "usual": 13.8229,
+  "better_by": 0.306,
+  "range": [
+   0.191,
+   0.41
+  ]
+ },
+ "middle_rivers": {
+  "cases": 62752,
+  "model": 8.2533,
+  "usual": 9.7241,
+  "better_by": 0.151,
+  "range": [
+   0.068,
+   0.226
+  ]
+ },
+ "fast_rivers": {
+  "cases": 47392,
+  "model": 7.7344,
+  "usual": 8.5339,
+  "better_by": 0.094,
+  "range": [
+   0.052,
+   0.132
+  ]
+ },
+ "half_the_days_brier": {
+  "cases": 156976,
+  "model": 0.1107,
+  "usual": 0.1373,
+  "better_by": 0.194,
+  "range": [
+   0.126,
+   0.256
+  ]
+ },
+ "half_the_days_brier_dry_start": {
+  "cases": 45600,
+  "model": 0.1286,
+  "usual": 0.1411,
+  "better_by": 0.089,
+  "range": [
+   -0.146,
+   0.246
+  ]
+ },
+ "likely_range": {
+  "all": {
+   "holds": 0.846,
+   "fewer_days_than_it": 0.041,
+   "more_days_than_it": 0.113
+  },
+  "dry_start": {
+   "holds": 0.81,
+   "fewer_days_than_it": 0.037,
+   "more_days_than_it": 0.154
+  },
+  "very_dry_start": {
+   "holds": 0.779,
+   "fewer_days_than_it": 0.044,
+   "more_days_than_it": 0.177
+  }
+ },
+ "chance_said_and_seen": [
+  {
+   "said": [
+    0,
+    0.199
+   ],
+   "cases": 23915,
+   "mean_said": 0.09,
+   "seen": 0.18
+  },
+  {
+   "said": [
+    0.2,
+    0.399
+   ],
+   "cases": 20467,
+   "mean_said": 0.29,
+   "seen": 0.4
+  },
+  {
+   "said": [
+    0.4,
+    0.599
+   ],
+   "cases": 17116,
+   "mean_said": 0.5,
+   "seen": 0.61
+  },
+  {
+   "said": [
+    0.6,
+    0.799
+   ],
+   "cases": 18706,
+   "mean_said": 0.7,
+   "seen": 0.82
+  },
+  {
+   "said": [
+    0.8,
+    1
+   ],
+   "cases": 34014,
+   "mean_said": 0.91,
+   "seen": 0.96
+  }
+ ],
+ "by_winter": {
+  "2014": 0.176,
+  "2015": 0.028,
+  "2016": 0.188,
+  "2017": 0.043,
+  "2018": 0.267,
+  "2019": 0.333,
+  "2020": 0.315,
+  "2021": 0.027,
+  "2022": 0.023,
+  "2023": 0.385,
+  "2024": 0.276,
+  "2025": 0.046
+ },
+ "east_dry_start_by_winter": {
+  "2014": 0.306,
+  "2015": 0.073,
+  "2016": 0.342,
+  "2017": -0.001,
+  "2018": 0.424,
+  "2019": -0.052,
+  "2020": -0.479,
+  "2021": 0.079,
+  "2022": 0.425,
+  "2023": -0.392,
+  "2024": 0.296,
+  "2025": -0.094
+ }
+}
