@@ -310,5 +310,2205 @@
   "2023": -0.392,
   "2024": 0.296,
   "2025": -0.094
+ },
+ "rain_cases": {
+  "settings": {
+   "slow": {
+    "pull": 0.5,
+    "lag": 40,
+    "width": 0.1,
+    "rule_power": 0.0
+   },
+   "middle": {
+    "pull": 0.25,
+    "lag": 10,
+    "width": 0.1,
+    "rule_power": 0.25
+   },
+   "fast": {
+    "pull": 0.0,
+    "lag": 10,
+    "width": 0.1,
+    "rule_power": 0.25
+   }
+  },
+  "not_in_a_case": {
+   "region_winter_dates": 240,
+   "under_50": 1,
+   "over_110": 121
+  },
+  "all": {
+   "winters": 10,
+   "winters_better": 8,
+   "cases": 75576,
+   "method": 7.26,
+   "outlook": 7.78,
+   "better_by": 0.066,
+   "range": [
+    -0.015,
+    0.137
+   ],
+   "rivals": {
+    "outlook": 7.78,
+    "usual": 10.0,
+    "usual_times_share": 12.62,
+    "outlook_times_share": 10.8,
+    "outlook_times_tuned_share": 7.98,
+    "rain_only": 9.97
+   },
+   "better_than_tuned_rule": 0.089,
+   "better_than_tuned_rule_range": [
+    0.034,
+    0.136
+   ],
+   "likely_range_holds": 0.809,
+   "outlook_range_holds": 0.901,
+   "middle_too_high_by": -1.0
+  },
+  "england": {
+   "60": {
+    "winters": 2,
+    "winters_better": 1,
+    "cases": 5356,
+    "method": 6.92,
+    "outlook": 6.99,
+    "better_by": 0.009,
+    "range": [
+     -0.141,
+     0.159
+    ],
+    "rivals": {
+     "outlook": 6.99,
+     "usual": 8.24,
+     "usual_times_share": 18.07,
+     "outlook_times_share": 16.93,
+     "outlook_times_tuned_share": 7.49,
+     "rain_only": 10.76
+    },
+    "better_than_tuned_rule": 0.076,
+    "better_than_tuned_rule_range": [
+     -0.041,
+     0.197
+    ],
+    "likely_range_holds": 0.755,
+    "outlook_range_holds": 0.838,
+    "middle_too_high_by": -6.2
+   },
+   "80": {
+    "winters": 7,
+    "winters_better": 4,
+    "cases": 34276,
+    "method": 7.5,
+    "outlook": 8.22,
+    "better_by": 0.087,
+    "range": [
+     -0.087,
+     0.242
+    ],
+    "rivals": {
+     "outlook": 8.22,
+     "usual": 11.25,
+     "usual_times_share": 15.49,
+     "outlook_times_share": 13.32,
+     "outlook_times_tuned_share": 8.57,
+     "rain_only": 11.2
+    },
+    "better_than_tuned_rule": 0.125,
+    "better_than_tuned_rule_range": [
+     0.003,
+     0.236
+    ],
+    "likely_range_holds": 0.832,
+    "outlook_range_holds": 0.905,
+    "middle_too_high_by": -0.9
+   },
+   "100": {
+    "winters": 9,
+    "winters_better": 8,
+    "cases": 35944,
+    "method": 7.09,
+    "outlook": 7.48,
+    "better_by": 0.052,
+    "range": [
+     0.031,
+     0.074
+    ],
+    "rivals": {
+     "outlook": 7.48,
+     "usual": 9.07,
+     "usual_times_share": 9.07,
+     "outlook_times_share": 7.48,
+     "outlook_times_tuned_share": 7.48,
+     "rain_only": 8.68
+    },
+    "better_than_tuned_rule": 0.052,
+    "better_than_tuned_rule_range": [
+     0.031,
+     0.074
+    ],
+    "likely_range_holds": 0.796,
+    "outlook_range_holds": 0.907,
+    "middle_too_high_by": -0.3
+   }
+  },
+  "under_70_with_the_driest": {
+   "winters": 2,
+   "winters_better": 1,
+   "cases": 5828,
+   "method": 6.98,
+   "outlook": 7.41,
+   "better_by": 0.059,
+   "range": [
+    -0.141,
+    0.211
+   ],
+   "rivals": {
+    "outlook": 7.41,
+    "usual": 8.43,
+    "usual_times_share": 17.18,
+    "outlook_times_share": 16.16,
+    "outlook_times_tuned_share": 7.69,
+    "rain_only": 10.34
+   },
+   "better_than_tuned_rule": 0.093,
+   "better_than_tuned_rule_range": [
+    -0.041,
+    0.204
+   ],
+   "likely_range_holds": 0.717,
+   "outlook_range_holds": 0.786,
+   "middle_too_high_by": -4.9
+  },
+  "by_speed": {
+   "slow": {
+    "60": {
+     "winters": 2,
+     "winters_better": 1,
+     "cases": 1676,
+     "method": 7.27,
+     "outlook": 7.09,
+     "better_by": -0.025,
+     "range": [
+      -0.286,
+      0.076
+     ],
+     "rivals": {
+      "outlook": 7.09,
+      "usual": 10.08,
+      "usual_times_share": 23.33,
+      "outlook_times_share": 20.97,
+      "outlook_times_tuned_share": 7.09,
+      "rain_only": 15.04
+     },
+     "better_than_tuned_rule": -0.025,
+     "better_than_tuned_rule_range": [
+      -0.286,
+      0.076
+     ],
+     "likely_range_holds": 0.807,
+     "outlook_range_holds": 0.927,
+     "middle_too_high_by": -8.4
+    },
+    "80": {
+     "winters": 7,
+     "winters_better": 4,
+     "cases": 11160,
+     "method": 8.66,
+     "outlook": 9.56,
+     "better_by": 0.094,
+     "range": [
+      -0.158,
+      0.262
+     ],
+     "rivals": {
+      "outlook": 9.56,
+      "usual": 15.26,
+      "usual_times_share": 20.42,
+      "outlook_times_share": 15.95,
+      "outlook_times_tuned_share": 9.56,
+      "rain_only": 15.77
+     },
+     "better_than_tuned_rule": 0.094,
+     "better_than_tuned_rule_range": [
+      -0.158,
+      0.262
+     ],
+     "likely_range_holds": 0.846,
+     "outlook_range_holds": 0.905,
+     "middle_too_high_by": -1.1
+    },
+    "100": {
+     "winters": 9,
+     "winters_better": 6,
+     "cases": 9140,
+     "method": 9.16,
+     "outlook": 9.47,
+     "better_by": 0.033,
+     "range": [
+      -0.004,
+      0.069
+     ],
+     "rivals": {
+      "outlook": 9.47,
+      "usual": 13.82,
+      "usual_times_share": 13.82,
+      "outlook_times_share": 9.47,
+      "outlook_times_tuned_share": 9.47,
+      "rain_only": 13.42
+     },
+     "better_than_tuned_rule": 0.033,
+     "better_than_tuned_rule_range": [
+      -0.004,
+      0.069
+     ],
+     "likely_range_holds": 0.814,
+     "outlook_range_holds": 0.907,
+     "middle_too_high_by": 1.3
+    }
+   },
+   "middle": {
+    "60": {
+     "winters": 2,
+     "winters_better": 1,
+     "cases": 1964,
+     "method": 6.85,
+     "outlook": 6.2,
+     "better_by": -0.105,
+     "range": [
+      -0.496,
+      0.141
+     ],
+     "rivals": {
+      "outlook": 6.2,
+      "usual": 6.81,
+      "usual_times_share": 16.58,
+      "outlook_times_share": 15.92,
+      "outlook_times_tuned_share": 7.61,
+      "rain_only": 9.31
+     },
+     "better_than_tuned_rule": 0.1,
+     "better_than_tuned_rule_range": [
+      -0.191,
+      0.29
+     ],
+     "likely_range_holds": 0.745,
+     "outlook_range_holds": 0.857,
+     "middle_too_high_by": -6.6
+    },
+    "80": {
+     "winters": 7,
+     "winters_better": 4,
+     "cases": 13876,
+     "method": 7.12,
+     "outlook": 7.63,
+     "better_by": 0.067,
+     "range": [
+      -0.114,
+      0.242
+     ],
+     "rivals": {
+      "outlook": 7.63,
+      "usual": 9.61,
+      "usual_times_share": 14.06,
+      "outlook_times_share": 12.77,
+      "outlook_times_tuned_share": 8.37,
+      "rain_only": 9.57
+     },
+     "better_than_tuned_rule": 0.149,
+     "better_than_tuned_rule_range": [
+      0.059,
+      0.249
+     ],
+     "likely_range_holds": 0.834,
+     "outlook_range_holds": 0.923,
+     "middle_too_high_by": -1.5
+    },
+    "100": {
+     "winters": 9,
+     "winters_better": 9,
+     "cases": 14036,
+     "method": 7.04,
+     "outlook": 7.46,
+     "better_by": 0.056,
+     "range": [
+      0.032,
+      0.078
+     ],
+     "rivals": {
+      "outlook": 7.46,
+      "usual": 8.29,
+      "usual_times_share": 8.29,
+      "outlook_times_share": 7.46,
+      "outlook_times_tuned_share": 7.46,
+      "rain_only": 7.86
+     },
+     "better_than_tuned_rule": 0.056,
+     "better_than_tuned_rule_range": [
+      0.032,
+      0.078
+     ],
+     "likely_range_holds": 0.785,
+     "outlook_range_holds": 0.902,
+     "middle_too_high_by": -0.5
+    }
+   },
+   "fast": {
+    "60": {
+     "winters": 2,
+     "winters_better": 1,
+     "cases": 1716,
+     "method": 6.67,
+     "outlook": 7.79,
+     "better_by": 0.144,
+     "range": [
+      -0.176,
+      0.359
+     ],
+     "rivals": {
+      "outlook": 7.79,
+      "usual": 8.07,
+      "usual_times_share": 14.63,
+      "outlook_times_share": 14.13,
+      "outlook_times_tuned_share": 7.74,
+      "rain_only": 8.25
+     },
+     "better_than_tuned_rule": 0.139,
+     "better_than_tuned_rule_range": [
+      -0.059,
+      0.3
+     ],
+     "likely_range_holds": 0.716,
+     "outlook_range_holds": 0.728,
+     "middle_too_high_by": -3.4
+    },
+    "80": {
+     "winters": 7,
+     "winters_better": 6,
+     "cases": 9240,
+     "method": 6.67,
+     "outlook": 7.48,
+     "better_by": 0.108,
+     "range": [
+      -0.004,
+      0.209
+     ],
+     "rivals": {
+      "outlook": 7.48,
+      "usual": 8.86,
+      "usual_times_share": 11.67,
+      "outlook_times_share": 10.96,
+      "outlook_times_tuned_share": 7.68,
+      "rain_only": 8.12
+     },
+     "better_than_tuned_rule": 0.132,
+     "better_than_tuned_rule_range": [
+      0.09,
+      0.188
+     ],
+     "likely_range_holds": 0.813,
+     "outlook_range_holds": 0.878,
+     "middle_too_high_by": 0.1
+    },
+    "100": {
+     "winters": 9,
+     "winters_better": 8,
+     "cases": 12768,
+     "method": 5.66,
+     "outlook": 6.08,
+     "better_by": 0.069,
+     "range": [
+      0.043,
+      0.094
+     ],
+     "rivals": {
+      "outlook": 6.08,
+      "usual": 6.54,
+      "usual_times_share": 6.54,
+      "outlook_times_share": 6.08,
+      "outlook_times_tuned_share": 6.08,
+      "rain_only": 6.18
+     },
+     "better_than_tuned_rule": 0.069,
+     "better_than_tuned_rule_range": [
+      0.043,
+      0.094
+     ],
+     "likely_range_holds": 0.794,
+     "outlook_range_holds": 0.914,
+     "middle_too_high_by": -1.4
+    }
+   }
+  },
+  "by_region": {
+   "SEEP": {
+    "60": {
+     "winters": 2,
+     "winters_better": 0,
+     "cases": 2596,
+     "method": 9.41,
+     "outlook": 8.17,
+     "better_by": -0.153,
+     "range": [
+      -0.237,
+      -0.141
+     ],
+     "rivals": {
+      "outlook": 8.17,
+      "usual": 9.75,
+      "usual_times_share": 22.64,
+      "outlook_times_share": 21.12,
+      "outlook_times_tuned_share": 9.3,
+      "rain_only": 15.19
+     },
+     "better_than_tuned_rule": -0.012,
+     "better_than_tuned_rule_range": [
+      -0.041,
+      0.148
+     ],
+     "likely_range_holds": 0.755,
+     "outlook_range_holds": 0.916,
+     "middle_too_high_by": -11.8,
+     "winters_by_date": {
+      "1 November": 1,
+      "1 December": 0,
+      "1 January": 1,
+      "1 February": 1
+     },
+     "nearby_settings": {
+      "less pull": {
+       "better_by": -0.117,
+       "range": [
+        -0.224,
+        -0.102
+       ]
+      },
+      "more pull": {
+       "better_by": -0.201,
+       "range": [
+        -0.248,
+        -0.195
+       ]
+      },
+      "wider": {
+       "better_by": 0.008,
+       "range": [
+        -0.174,
+        0.033
+       ]
+      },
+      "other lag": {
+       "better_by": -0.159,
+       "range": [
+        -0.244,
+        -0.147
+       ]
+      }
+     },
+     "which": [
+      2021,
+      2024
+     ]
+    },
+    "80": {
+     "winters": 6,
+     "winters_better": 3,
+     "cases": 10480,
+     "method": 7.76,
+     "outlook": 8.21,
+     "better_by": 0.055,
+     "range": [
+      -0.317,
+      0.21
+     ],
+     "rivals": {
+      "outlook": 8.21,
+      "usual": 13.06,
+      "usual_times_share": 16.82,
+      "outlook_times_share": 13.48,
+      "outlook_times_tuned_share": 8.7,
+      "rain_only": 13.0
+     },
+     "better_than_tuned_rule": 0.108,
+     "better_than_tuned_rule_range": [
+      -0.1,
+      0.228
+     ],
+     "likely_range_holds": 0.809,
+     "outlook_range_holds": 0.925,
+     "middle_too_high_by": -1.5,
+     "winters_by_date": {
+      "1 November": 2,
+      "1 December": 4,
+      "1 January": 3,
+      "1 February": 3
+     },
+     "nearby_settings": {
+      "less pull": {
+       "better_by": 0.054,
+       "range": [
+        -0.309,
+        0.206
+       ]
+      },
+      "more pull": {
+       "better_by": 0.054,
+       "range": [
+        -0.328,
+        0.215
+       ]
+      },
+      "wider": {
+       "better_by": 0.061,
+       "range": [
+        -0.31,
+        0.217
+       ]
+      },
+      "other lag": {
+       "better_by": 0.055,
+       "range": [
+        -0.319,
+        0.212
+       ]
+      }
+     },
+     "which": [
+      2014,
+      2016,
+      2018,
+      2020,
+      2021,
+      2024
+     ]
+    },
+    "100": {
+     "winters": 5,
+     "winters_better": 5,
+     "cases": 7844,
+     "method": 7.77,
+     "outlook": 8.23,
+     "better_by": 0.055,
+     "range": [
+      0.038,
+      0.084
+     ],
+     "rivals": {
+      "outlook": 8.23,
+      "usual": 12.27,
+      "usual_times_share": 12.27,
+      "outlook_times_share": 8.23,
+      "outlook_times_tuned_share": 8.23,
+      "rain_only": 11.93
+     },
+     "better_than_tuned_rule": 0.055,
+     "better_than_tuned_rule_range": [
+      0.038,
+      0.084
+     ],
+     "likely_range_holds": 0.806,
+     "outlook_range_holds": 0.931,
+     "middle_too_high_by": -1.3,
+     "winters_by_date": {
+      "1 November": 4,
+      "1 December": 1,
+      "1 January": 2,
+      "1 February": 2
+     },
+     "nearby_settings": {
+      "less pull": {
+       "better_by": 0.056,
+       "range": [
+        0.041,
+        0.086
+       ]
+      },
+      "more pull": {
+       "better_by": 0.057,
+       "range": [
+        0.036,
+        0.085
+       ]
+      },
+      "wider": {
+       "better_by": 0.058,
+       "range": [
+        0.036,
+        0.08
+       ]
+      },
+      "other lag": {
+       "better_by": 0.055,
+       "range": [
+        0.038,
+        0.084
+       ]
+      }
+     },
+     "which": [
+      2014,
+      2017,
+      2018,
+      2020,
+      2021
+     ]
+    }
+   },
+   "SWEP": {
+    "60": {
+     "winters": 1,
+     "winters_better": 1,
+     "cases": 652,
+     "method": 3.9,
+     "outlook": 4.51,
+     "better_by": 0.134,
+     "range": null,
+     "rivals": {
+      "outlook": 4.51,
+      "usual": 4.77,
+      "usual_times_share": 13.85,
+      "outlook_times_share": 13.0,
+      "outlook_times_tuned_share": 4.29,
+      "rain_only": 5.23
+     },
+     "better_than_tuned_rule": 0.092,
+     "better_than_tuned_rule_range": null,
+     "likely_range_holds": 0.739,
+     "outlook_range_holds": 0.798,
+     "middle_too_high_by": -1.6,
+     "winters_by_date": {
+      "1 November": 0,
+      "1 December": 0,
+      "1 January": 0,
+      "1 February": 1
+     },
+     "nearby_settings": {
+      "less pull": {
+       "better_by": 0.153,
+       "range": null
+      },
+      "more pull": {
+       "better_by": 0.124,
+       "range": null
+      },
+      "wider": {
+       "better_by": 0.107,
+       "range": null
+      },
+      "other lag": {
+       "better_by": 0.118,
+       "range": null
+      }
+     },
+     "which": [
+      2024
+     ]
+    },
+    "80": {
+     "winters": 6,
+     "winters_better": 6,
+     "cases": 7792,
+     "method": 6.3,
+     "outlook": 7.67,
+     "better_by": 0.178,
+     "range": [
+      0.1,
+      0.27
+     ],
+     "rivals": {
+      "outlook": 7.67,
+      "usual": 9.13,
+      "usual_times_share": 14.77,
+      "outlook_times_share": 13.64,
+      "outlook_times_tuned_share": 8.07,
+      "rain_only": 8.29
+     },
+     "better_than_tuned_rule": 0.219,
+     "better_than_tuned_rule_range": [
+      0.146,
+      0.297
+     ],
+     "likely_range_holds": 0.877,
+     "outlook_range_holds": 0.93,
+     "middle_too_high_by": 0.0,
+     "winters_by_date": {
+      "1 November": 3,
+      "1 December": 4,
+      "1 January": 3,
+      "1 February": 2
+     },
+     "nearby_settings": {
+      "less pull": {
+       "better_by": 0.177,
+       "range": [
+        0.1,
+        0.264
+       ]
+      },
+      "more pull": {
+       "better_by": 0.179,
+       "range": [
+        0.098,
+        0.276
+       ]
+      },
+      "wider": {
+       "better_by": 0.164,
+       "range": [
+        0.084,
+        0.263
+       ]
+      },
+      "other lag": {
+       "better_by": 0.177,
+       "range": [
+        0.099,
+        0.27
+       ]
+      }
+     },
+     "which": [
+      2014,
+      2016,
+      2018,
+      2020,
+      2021,
+      2024
+     ]
+    },
+    "100": {
+     "winters": 5,
+     "winters_better": 4,
+     "cases": 5208,
+     "method": 6.86,
+     "outlook": 7.64,
+     "better_by": 0.102,
+     "range": [
+      -0.001,
+      0.177
+     ],
+     "rivals": {
+      "outlook": 7.64,
+      "usual": 7.28,
+      "usual_times_share": 7.28,
+      "outlook_times_share": 7.64,
+      "outlook_times_tuned_share": 7.64,
+      "rain_only": 6.92
+     },
+     "better_than_tuned_rule": 0.102,
+     "better_than_tuned_rule_range": [
+      -0.001,
+      0.177
+     ],
+     "likely_range_holds": 0.805,
+     "outlook_range_holds": 0.893,
+     "middle_too_high_by": -3.3,
+     "winters_by_date": {
+      "1 November": 2,
+      "1 December": 2,
+      "1 January": 2,
+      "1 February": 2
+     },
+     "nearby_settings": {
+      "less pull": {
+       "better_by": 0.101,
+       "range": [
+        -0.003,
+        0.173
+       ]
+      },
+      "more pull": {
+       "better_by": 0.104,
+       "range": [
+        -0.005,
+        0.184
+       ]
+      },
+      "wider": {
+       "better_by": 0.083,
+       "range": [
+        0.009,
+        0.129
+       ]
+      },
+      "other lag": {
+       "better_by": 0.102,
+       "range": [
+        0.0,
+        0.177
+       ]
+      }
+     },
+     "which": [
+      2014,
+      2016,
+      2018,
+      2021,
+      2022
+     ]
+    }
+   },
+   "CEP": {
+    "60": {
+     "winters": 1,
+     "winters_better": 0,
+     "cases": 924,
+     "method": 3.88,
+     "outlook": 3.84,
+     "better_by": -0.01,
+     "range": null,
+     "rivals": {
+      "outlook": 3.84,
+      "usual": 5.34,
+      "usual_times_share": 15.55,
+      "outlook_times_share": 14.36,
+      "outlook_times_tuned_share": 5.12,
+      "rain_only": 7.84
+     },
+     "better_than_tuned_rule": 0.242,
+     "better_than_tuned_rule_range": null,
+     "likely_range_holds": 0.803,
+     "outlook_range_holds": 0.886,
+     "middle_too_high_by": -2.3,
+     "winters_by_date": {
+      "1 November": 0,
+      "1 December": 0,
+      "1 January": 0,
+      "1 February": 1
+     },
+     "nearby_settings": {
+      "less pull": {
+       "better_by": 0.018,
+       "range": null
+      },
+      "more pull": {
+       "better_by": -0.05,
+       "range": null
+      },
+      "wider": {
+       "better_by": 0.051,
+       "range": null
+      },
+      "other lag": {
+       "better_by": -0.009,
+       "range": null
+      }
+     },
+     "which": [
+      2024
+     ]
+    },
+    "80": {
+     "winters": 6,
+     "winters_better": 3,
+     "cases": 10220,
+     "method": 7.76,
+     "outlook": 8.13,
+     "better_by": 0.046,
+     "range": [
+      -0.258,
+      0.299
+     ],
+     "rivals": {
+      "outlook": 8.13,
+      "usual": 11.63,
+      "usual_times_share": 16.6,
+      "outlook_times_share": 13.81,
+      "outlook_times_tuned_share": 8.63,
+      "rain_only": 12.8
+     },
+     "better_than_tuned_rule": 0.101,
+     "better_than_tuned_rule_range": [
+      -0.104,
+      0.281
+     ],
+     "likely_range_holds": 0.865,
+     "outlook_range_holds": 0.918,
+     "middle_too_high_by": -2.1,
+     "winters_by_date": {
+      "1 November": 3,
+      "1 December": 3,
+      "1 January": 3,
+      "1 February": 2
+     },
+     "nearby_settings": {
+      "less pull": {
+       "better_by": 0.046,
+       "range": [
+        -0.258,
+        0.301
+       ]
+      },
+      "more pull": {
+       "better_by": 0.045,
+       "range": [
+        -0.257,
+        0.295
+       ]
+      },
+      "wider": {
+       "better_by": 0.056,
+       "range": [
+        -0.221,
+        0.291
+       ]
+      },
+      "other lag": {
+       "better_by": 0.045,
+       "range": [
+        -0.258,
+        0.298
+       ]
+      }
+     },
+     "which": [
+      2014,
+      2016,
+      2018,
+      2020,
+      2021,
+      2024
+     ]
+    },
+    "100": {
+     "winters": 5,
+     "winters_better": 3,
+     "cases": 8380,
+     "method": 8.59,
+     "outlook": 8.78,
+     "better_by": 0.021,
+     "range": [
+      -0.004,
+      0.051
+     ],
+     "rivals": {
+      "outlook": 8.78,
+      "usual": 11.45,
+      "usual_times_share": 11.45,
+      "outlook_times_share": 8.78,
+      "outlook_times_tuned_share": 8.78,
+      "rain_only": 10.8
+     },
+     "better_than_tuned_rule": 0.021,
+     "better_than_tuned_rule_range": [
+      -0.004,
+      0.051
+     ],
+     "likely_range_holds": 0.775,
+     "outlook_range_holds": 0.885,
+     "middle_too_high_by": 3.1,
+     "winters_by_date": {
+      "1 November": 2,
+      "1 December": 3,
+      "1 January": 3,
+      "1 February": 1
+     },
+     "nearby_settings": {
+      "less pull": {
+       "better_by": 0.026,
+       "range": [
+        -0.002,
+        0.059
+       ]
+      },
+      "more pull": {
+       "better_by": 0.017,
+       "range": [
+        -0.006,
+        0.047
+       ]
+      },
+      "wider": {
+       "better_by": 0.014,
+       "range": [
+        -0.008,
+        0.046
+       ]
+      },
+      "other lag": {
+       "better_by": 0.021,
+       "range": [
+        -0.004,
+        0.051
+       ]
+      }
+     },
+     "which": [
+      2014,
+      2016,
+      2018,
+      2021,
+      2022
+     ]
+    }
+   },
+   "NWEP": {
+    "60": {
+     "winters": 1,
+     "winters_better": 1,
+     "cases": 472,
+     "method": 4.83,
+     "outlook": 9.58,
+     "better_by": 0.496,
+     "range": null,
+     "rivals": {
+      "outlook": 9.58,
+      "usual": 10.01,
+      "usual_times_share": 10.25,
+      "outlook_times_share": 9.88,
+      "outlook_times_tuned_share": 7.1,
+      "rain_only": 5.94
+     },
+     "better_than_tuned_rule": 0.32,
+     "better_than_tuned_rule_range": null,
+     "likely_range_holds": 0.79,
+     "outlook_range_holds": 0.606,
+     "middle_too_high_by": 1.7,
+     "winters_by_date": {
+      "1 November": 0,
+      "1 December": 0,
+      "1 January": 1,
+      "1 February": 0
+     },
+     "nearby_settings": {
+      "less pull": {
+       "better_by": 0.504,
+       "range": null
+      },
+      "more pull": {
+       "better_by": 0.495,
+       "range": null
+      },
+      "wider": {
+       "better_by": 0.472,
+       "range": null
+      },
+      "other lag": {
+       "better_by": 0.497,
+       "range": null
+      }
+     },
+     "which": [
+      2024
+     ]
+    },
+    "80": {
+     "winters": 2,
+     "winters_better": 1,
+     "cases": 1880,
+     "method": 7.17,
+     "outlook": 8.17,
+     "better_by": 0.123,
+     "range": [
+      -0.218,
+      0.284
+     ],
+     "rivals": {
+      "outlook": 8.17,
+      "usual": 8.6,
+      "usual_times_share": 10.35,
+      "outlook_times_share": 10.17,
+      "outlook_times_tuned_share": 7.48,
+      "rain_only": 7.81
+     },
+     "better_than_tuned_rule": 0.041,
+     "better_than_tuned_rule_range": [
+      -0.159,
+      0.158
+     ],
+     "likely_range_holds": 0.782,
+     "outlook_range_holds": 0.828,
+     "middle_too_high_by": -0.6,
+     "winters_by_date": {
+      "1 November": 2,
+      "1 December": 1,
+      "1 January": 1,
+      "1 February": 0
+     },
+     "nearby_settings": {
+      "less pull": {
+       "better_by": 0.123,
+       "range": [
+        -0.208,
+        0.279
+       ]
+      },
+      "more pull": {
+       "better_by": 0.127,
+       "range": [
+        -0.227,
+        0.294
+       ]
+      },
+      "wider": {
+       "better_by": 0.125,
+       "range": [
+        -0.127,
+        0.245
+       ]
+      },
+      "other lag": {
+       "better_by": 0.123,
+       "range": [
+        -0.215,
+        0.282
+       ]
+      }
+     },
+     "which": [
+      2021,
+      2024
+     ]
+    },
+    "100": {
+     "winters": 7,
+     "winters_better": 6,
+     "cases": 9880,
+     "method": 5.62,
+     "outlook": 6.03,
+     "better_by": 0.068,
+     "range": [
+      0.028,
+      0.109
+     ],
+     "rivals": {
+      "outlook": 6.03,
+      "usual": 6.11,
+      "usual_times_share": 6.11,
+      "outlook_times_share": 6.03,
+      "outlook_times_tuned_share": 6.03,
+      "rain_only": 5.76
+     },
+     "better_than_tuned_rule": 0.068,
+     "better_than_tuned_rule_range": [
+      0.028,
+      0.109
+     ],
+     "likely_range_holds": 0.787,
+     "outlook_range_holds": 0.909,
+     "middle_too_high_by": -1.6,
+     "winters_by_date": {
+      "1 November": 5,
+      "1 December": 7,
+      "1 January": 6,
+      "1 February": 3
+     },
+     "nearby_settings": {
+      "less pull": {
+       "better_by": 0.067,
+       "range": [
+        0.029,
+        0.107
+       ]
+      },
+      "more pull": {
+       "better_by": 0.067,
+       "range": [
+        0.026,
+        0.112
+       ]
+      },
+      "wider": {
+       "better_by": 0.045,
+       "range": [
+        0.015,
+        0.075
+       ]
+      },
+      "other lag": {
+       "better_by": 0.068,
+       "range": [
+        0.029,
+        0.109
+       ]
+      }
+     },
+     "which": [
+      2014,
+      2016,
+      2017,
+      2018,
+      2021,
+      2022,
+      2025
+     ]
+    }
+   },
+   "NEEP": {
+    "60": {
+     "winters": 1,
+     "winters_better": 1,
+     "cases": 712,
+     "method": 5.95,
+     "outlook": 7.33,
+     "better_by": 0.188,
+     "range": null,
+     "rivals": {
+      "outlook": 7.33,
+      "usual": 8.48,
+      "usual_times_share": 13.71,
+      "outlook_times_share": 13.25,
+      "outlook_times_tuned_share": 7.14,
+      "rain_only": 6.66
+     },
+     "better_than_tuned_rule": 0.167,
+     "better_than_tuned_rule_range": null,
+     "likely_range_holds": 0.687,
+     "outlook_range_holds": 0.678,
+     "middle_too_high_by": -0.1,
+     "winters_by_date": {
+      "1 November": 0,
+      "1 December": 0,
+      "1 January": 1,
+      "1 February": 1
+     },
+     "nearby_settings": {
+      "less pull": {
+       "better_by": 0.204,
+       "range": null
+      },
+      "more pull": {
+       "better_by": 0.175,
+       "range": null
+      },
+      "wider": {
+       "better_by": 0.2,
+       "range": null
+      },
+      "other lag": {
+       "better_by": 0.182,
+       "range": null
+      }
+     },
+     "which": [
+      2024
+     ]
+    },
+    "80": {
+     "winters": 5,
+     "winters_better": 4,
+     "cases": 3904,
+     "method": 8.68,
+     "outlook": 9.59,
+     "better_by": 0.094,
+     "range": [
+      0.002,
+      0.218
+     ],
+     "rivals": {
+      "outlook": 9.59,
+      "usual": 10.9,
+      "usual_times_share": 12.91,
+      "outlook_times_share": 12.44,
+      "outlook_times_tuned_share": 9.61,
+      "rain_only": 9.6
+     },
+     "better_than_tuned_rule": 0.096,
+     "better_than_tuned_rule_range": [
+      0.035,
+      0.143
+     ],
+     "likely_range_holds": 0.744,
+     "outlook_range_holds": 0.807,
+     "middle_too_high_by": 1.3,
+     "winters_by_date": {
+      "1 November": 3,
+      "1 December": 3,
+      "1 January": 4,
+      "1 February": 1
+     },
+     "nearby_settings": {
+      "less pull": {
+       "better_by": 0.096,
+       "range": [
+        0.004,
+        0.22
+       ]
+      },
+      "more pull": {
+       "better_by": 0.092,
+       "range": [
+        -0.001,
+        0.215
+       ]
+      },
+      "wider": {
+       "better_by": 0.103,
+       "range": [
+        0.014,
+        0.221
+       ]
+      },
+      "other lag": {
+       "better_by": 0.094,
+       "range": [
+        0.002,
+        0.218
+       ]
+      }
+     },
+     "which": [
+      2014,
+      2018,
+      2021,
+      2022,
+      2024
+     ]
+    },
+    "100": {
+     "winters": 7,
+     "winters_better": 4,
+     "cases": 4632,
+     "method": 6.58,
+     "outlook": 6.77,
+     "better_by": 0.027,
+     "range": [
+      -0.017,
+      0.089
+     ],
+     "rivals": {
+      "outlook": 6.77,
+      "usual": 7.72,
+      "usual_times_share": 7.72,
+      "outlook_times_share": 6.77,
+      "outlook_times_tuned_share": 6.77,
+      "rain_only": 7.57
+     },
+     "better_than_tuned_rule": 0.027,
+     "better_than_tuned_rule_range": [
+      -0.017,
+      0.089
+     ],
+     "likely_range_holds": 0.824,
+     "outlook_range_holds": 0.92,
+     "middle_too_high_by": 1.0,
+     "winters_by_date": {
+      "1 November": 4,
+      "1 December": 5,
+      "1 January": 1,
+      "1 February": 3
+     },
+     "nearby_settings": {
+      "less pull": {
+       "better_by": 0.028,
+       "range": [
+        -0.012,
+        0.087
+       ]
+      },
+      "more pull": {
+       "better_by": 0.026,
+       "range": [
+        -0.02,
+        0.092
+       ]
+      },
+      "wider": {
+       "better_by": 0.025,
+       "range": [
+        0.003,
+        0.052
+       ]
+      },
+      "other lag": {
+       "better_by": 0.027,
+       "range": [
+        -0.017,
+        0.089
+       ]
+      }
+     },
+     "which": [
+      2016,
+      2017,
+      2018,
+      2019,
+      2020,
+      2021,
+      2022
+     ]
+    }
+   }
+  },
+  "by_date": {
+   "1 November": {
+    "winters": 8,
+    "winters_better": 7,
+    "cases": 19784,
+    "method": 10.27,
+    "outlook": 11.28,
+    "better_by": 0.09,
+    "range": [
+     -0.01,
+     0.175
+    ],
+    "rivals": {
+     "outlook": 11.28,
+     "usual": 14.31,
+     "usual_times_share": 16.26,
+     "outlook_times_share": 13.55,
+     "outlook_times_tuned_share": 11.21,
+     "rain_only": 14.49
+    },
+    "better_than_tuned_rule": 0.084,
+    "better_than_tuned_rule_range": [
+     0.001,
+     0.155
+    ],
+    "likely_range_holds": 0.808,
+    "outlook_range_holds": 0.897,
+    "middle_too_high_by": -1.5
+   },
+   "1 December": {
+    "winters": 9,
+    "winters_better": 5,
+    "cases": 20452,
+    "method": 8.47,
+    "outlook": 8.83,
+    "better_by": 0.04,
+    "range": [
+     -0.072,
+     0.135
+    ],
+    "rivals": {
+     "outlook": 8.83,
+     "usual": 10.84,
+     "usual_times_share": 13.56,
+     "outlook_times_share": 12.1,
+     "outlook_times_tuned_share": 9.13,
+     "rain_only": 10.52
+    },
+    "better_than_tuned_rule": 0.072,
+    "better_than_tuned_rule_range": [
+     -0.01,
+     0.144
+    ],
+    "likely_range_holds": 0.785,
+    "outlook_range_holds": 0.896,
+    "middle_too_high_by": 0.0
+   },
+   "1 January": {
+    "winters": 9,
+    "winters_better": 6,
+    "cases": 19960,
+    "method": 5.91,
+    "outlook": 6.27,
+    "better_by": 0.057,
+    "range": [
+     -0.065,
+     0.176
+    ],
+    "rivals": {
+     "outlook": 6.27,
+     "usual": 8.35,
+     "usual_times_share": 10.65,
+     "outlook_times_share": 9.19,
+     "outlook_times_tuned_share": 6.49,
+     "rain_only": 7.75
+    },
+    "better_than_tuned_rule": 0.089,
+    "better_than_tuned_rule_range": [
+     0.001,
+     0.179
+    ],
+    "likely_range_holds": 0.818,
+    "outlook_range_holds": 0.914,
+    "middle_too_high_by": -1.6
+   },
+   "1 February": {
+    "winters": 8,
+    "winters_better": 6,
+    "cases": 15380,
+    "method": 3.54,
+    "outlook": 3.84,
+    "better_by": 0.077,
+    "range": [
+     0.014,
+     0.126
+    ],
+    "rivals": {
+     "outlook": 3.84,
+     "usual": 5.5,
+     "usual_times_share": 9.26,
+     "outlook_times_share": 7.6,
+     "outlook_times_tuned_share": 4.21,
+     "rain_only": 6.31
+    },
+    "better_than_tuned_rule": 0.158,
+    "better_than_tuned_rule_range": [
+     0.102,
+     0.192
+    ],
+    "likely_range_holds": 0.832,
+    "outlook_range_holds": 0.897,
+    "middle_too_high_by": -1.1
+   }
+  },
+  "march": {
+   "winters": 7,
+   "winters_better": 5,
+   "cases": 16720,
+   "method": 2.07,
+   "outlook": 2.22,
+   "better_by": 0.065,
+   "range": [
+    -0.027,
+    0.134
+   ],
+   "rivals": {
+    "outlook": 2.22,
+    "usual": 3.06,
+    "usual_times_share": 6.09,
+    "outlook_times_share": 4.98,
+    "outlook_times_tuned_share": 2.54,
+    "rain_only": 3.28
+   },
+   "better_than_tuned_rule": 0.185,
+   "better_than_tuned_rule_range": [
+    0.086,
+    0.269
+   ],
+   "likely_range_holds": 0.821,
+   "outlook_range_holds": 0.9,
+   "middle_too_high_by": 0.4
+  },
+  "show": {
+   "SEEP": {
+    "60": "few winters",
+    "80": "not better",
+    "100": "yes"
+   },
+   "SWEP": {
+    "60": "few winters",
+    "80": "yes",
+    "100": "not better"
+   },
+   "CEP": {
+    "60": "few winters",
+    "80": "not better",
+    "100": "not better"
+   },
+   "NWEP": {
+    "60": "few winters",
+    "80": "few winters",
+    "100": "yes"
+   },
+   "NEEP": {
+    "60": "few winters",
+    "80": "not steady",
+    "100": "not better"
+   }
+  }
+ },
+ "rain_cases_long": {
+  "england": {
+   "60": {
+    "winters": 17,
+    "winters_better": 16,
+    "cases": 65200,
+    "method": 8.05,
+    "outlook": 13.71,
+    "better_by": 0.412,
+    "range": [
+     0.262,
+     0.492
+    ],
+    "likely_range_holds": 0.709,
+    "middle_too_high_by": -0.8,
+    "which": [
+     1991,
+     1992,
+     1995,
+     1996,
+     1997,
+     1998,
+     1999,
+     2002,
+     2003,
+     2004,
+     2005,
+     2008,
+     2010,
+     2011,
+     2016,
+     2021,
+     2024
+    ]
+   },
+   "80": {
+    "winters": 28,
+    "winters_better": 20,
+    "cases": 107992,
+    "method": 8.18,
+    "outlook": 9.09,
+    "better_by": 0.1,
+    "range": [
+     0.032,
+     0.166
+    ],
+    "likely_range_holds": 0.802,
+    "middle_too_high_by": -0.4,
+    "which": [
+     1991,
+     1992,
+     1995,
+     1996,
+     1997,
+     1998,
+     1999,
+     2000,
+     2001,
+     2002,
+     2003,
+     2004,
+     2005,
+     2006,
+     2007,
+     2008,
+     2009,
+     2010,
+     2011,
+     2012,
+     2014,
+     2016,
+     2017,
+     2018,
+     2020,
+     2021,
+     2022,
+     2024
+    ]
+   },
+   "100": {
+    "winters": 30,
+    "winters_better": 22,
+    "cases": 95760,
+    "method": 6.9,
+    "outlook": 7.22,
+    "better_by": 0.044,
+    "range": [
+     0.026,
+     0.061
+    ],
+    "likely_range_holds": 0.811,
+    "middle_too_high_by": 0.1,
+    "which": [
+     1991,
+     1993,
+     1995,
+     1996,
+     1997,
+     1998,
+     1999,
+     2000,
+     2001,
+     2002,
+     2003,
+     2004,
+     2005,
+     2006,
+     2007,
+     2008,
+     2009,
+     2010,
+     2012,
+     2013,
+     2014,
+     2015,
+     2016,
+     2017,
+     2018,
+     2019,
+     2020,
+     2021,
+     2022,
+     2025
+    ]
+   }
+  },
+  "by_region": {
+   "SEEP": {
+    "60": {
+     "winters": 15,
+     "winters_better": 12,
+     "cases": 21056,
+     "method": 7.22,
+     "outlook": 14.37,
+     "better_by": 0.497,
+     "range": [
+      0.326,
+      0.592
+     ],
+     "likely_range_holds": 0.777,
+     "middle_too_high_by": -0.5,
+     "which": [
+      1991,
+      1992,
+      1996,
+      1997,
+      1998,
+      1999,
+      2002,
+      2003,
+      2004,
+      2005,
+      2010,
+      2011,
+      2016,
+      2021,
+      2024
+     ]
+    },
+    "80": {
+     "winters": 16,
+     "winters_better": 11,
+     "cases": 26724,
+     "method": 8.21,
+     "outlook": 8.89,
+     "better_by": 0.077,
+     "range": [
+      -0.051,
+      0.182
+     ],
+     "likely_range_holds": 0.83,
+     "middle_too_high_by": -2.6,
+     "which": [
+      1992,
+      1995,
+      1996,
+      1997,
+      1998,
+      1999,
+      2001,
+      2003,
+      2008,
+      2010,
+      2014,
+      2016,
+      2018,
+      2020,
+      2021,
+      2024
+     ]
+    },
+    "100": {
+     "winters": 16,
+     "winters_better": 12,
+     "cases": 21116,
+     "method": 6.6,
+     "outlook": 6.93,
+     "better_by": 0.047,
+     "range": [
+      0.01,
+      0.087
+     ],
+     "likely_range_holds": 0.825,
+     "middle_too_high_by": 0.8,
+     "which": [
+      1993,
+      1995,
+      1996,
+      2001,
+      2002,
+      2003,
+      2005,
+      2007,
+      2008,
+      2010,
+      2012,
+      2014,
+      2017,
+      2018,
+      2020,
+      2021
+     ]
+    }
+   },
+   "SWEP": {
+    "60": {
+     "winters": 12,
+     "winters_better": 11,
+     "cases": 15388,
+     "method": 8.09,
+     "outlook": 13.4,
+     "better_by": 0.396,
+     "range": [
+      0.252,
+      0.486
+     ],
+     "likely_range_holds": 0.711,
+     "middle_too_high_by": -0.2,
+     "which": [
+      1991,
+      1992,
+      1996,
+      2002,
+      2003,
+      2004,
+      2005,
+      2008,
+      2010,
+      2011,
+      2021,
+      2024
+     ]
+    },
+    "80": {
+     "winters": 21,
+     "winters_better": 15,
+     "cases": 22824,
+     "method": 8.03,
+     "outlook": 8.55,
+     "better_by": 0.061,
+     "range": [
+      -0.044,
+      0.149
+     ],
+     "likely_range_holds": 0.808,
+     "middle_too_high_by": -1.2,
+     "which": [
+      1991,
+      1992,
+      1995,
+      1997,
+      1998,
+      1999,
+      2001,
+      2002,
+      2003,
+      2005,
+      2008,
+      2009,
+      2010,
+      2011,
+      2012,
+      2014,
+      2016,
+      2018,
+      2020,
+      2021,
+      2024
+     ]
+    },
+    "100": {
+     "winters": 18,
+     "winters_better": 16,
+     "cases": 18548,
+     "method": 6.94,
+     "outlook": 7.67,
+     "better_by": 0.096,
+     "range": [
+      0.052,
+      0.136
+     ],
+     "likely_range_holds": 0.822,
+     "middle_too_high_by": -1.8,
+     "which": [
+      1995,
+      1996,
+      1997,
+      1998,
+      1999,
+      2002,
+      2003,
+      2005,
+      2007,
+      2009,
+      2012,
+      2014,
+      2016,
+      2017,
+      2018,
+      2020,
+      2021,
+      2022
+     ]
+    }
+   },
+   "CEP": {
+    "60": {
+     "winters": 9,
+     "winters_better": 8,
+     "cases": 17100,
+     "method": 9.12,
+     "outlook": 14.34,
+     "better_by": 0.364,
+     "range": [
+      -0.008,
+      0.54
+     ],
+     "likely_range_holds": 0.685,
+     "middle_too_high_by": -1.2,
+     "which": [
+      1992,
+      1996,
+      1999,
+      2003,
+      2004,
+      2005,
+      2010,
+      2011,
+      2024
+     ]
+    },
+    "80": {
+     "winters": 18,
+     "winters_better": 13,
+     "cases": 32040,
+     "method": 8.83,
+     "outlook": 9.91,
+     "better_by": 0.109,
+     "range": [
+      -0.043,
+      0.224
+     ],
+     "likely_range_holds": 0.797,
+     "middle_too_high_by": 0.9,
+     "which": [
+      1991,
+      1992,
+      1995,
+      1996,
+      1997,
+      1999,
+      2001,
+      2002,
+      2004,
+      2005,
+      2008,
+      2011,
+      2014,
+      2016,
+      2018,
+      2020,
+      2021,
+      2024
+     ]
+    },
+    "100": {
+     "winters": 13,
+     "winters_better": 9,
+     "cases": 23724,
+     "method": 7.82,
+     "outlook": 8.0,
+     "better_by": 0.023,
+     "range": [
+      -0.007,
+      0.049
+     ],
+     "likely_range_holds": 0.804,
+     "middle_too_high_by": 1.0,
+     "which": [
+      1991,
+      1997,
+      2001,
+      2002,
+      2003,
+      2005,
+      2007,
+      2012,
+      2013,
+      2016,
+      2018,
+      2021,
+      2022
+     ]
+    }
+   },
+   "NWEP": {
+    "60": {
+     "winters": 8,
+     "winters_better": 7,
+     "cases": 7572,
+     "method": 7.83,
+     "outlook": 12.16,
+     "better_by": 0.357,
+     "range": [
+      0.195,
+      0.512
+     ],
+     "likely_range_holds": 0.602,
+     "middle_too_high_by": -1.4,
+     "which": [
+      1992,
+      1995,
+      1996,
+      2002,
+      2004,
+      2008,
+      2011,
+      2024
+     ]
+    },
+    "80": {
+     "winters": 17,
+     "winters_better": 12,
+     "cases": 13332,
+     "method": 6.78,
+     "outlook": 8.23,
+     "better_by": 0.176,
+     "range": [
+      0.03,
+      0.277
+     ],
+     "likely_range_holds": 0.764,
+     "middle_too_high_by": 1.1,
+     "which": [
+      1992,
+      1995,
+      1996,
+      2000,
+      2002,
+      2003,
+      2005,
+      2006,
+      2009,
+      2010,
+      2011,
+      2012,
+      2014,
+      2016,
+      2017,
+      2021,
+      2024
+     ]
+    },
+    "100": {
+     "winters": 19,
+     "winters_better": 13,
+     "cases": 19916,
+     "method": 6.09,
+     "outlook": 6.32,
+     "better_by": 0.035,
+     "range": [
+      0.008,
+      0.064
+     ],
+     "likely_range_holds": 0.793,
+     "middle_too_high_by": 0.2,
+     "which": [
+      1991,
+      1997,
+      1998,
+      1999,
+      2000,
+      2001,
+      2003,
+      2006,
+      2007,
+      2009,
+      2010,
+      2012,
+      2014,
+      2016,
+      2017,
+      2018,
+      2021,
+      2022,
+      2025
+     ]
+    }
+   },
+   "NEEP": {
+    "60": {
+     "winters": 8,
+     "winters_better": 8,
+     "cases": 4084,
+     "method": 8.18,
+     "outlook": 11.64,
+     "better_by": 0.297,
+     "range": [
+      0.141,
+      0.458
+     ],
+     "likely_range_holds": 0.655,
+     "middle_too_high_by": -1.1,
+     "which": [
+      1992,
+      1996,
+      1999,
+      2002,
+      2004,
+      2008,
+      2011,
+      2024
+     ]
+    },
+    "80": {
+     "winters": 21,
+     "winters_better": 16,
+     "cases": 13072,
+     "method": 8.18,
+     "outlook": 9.29,
+     "better_by": 0.12,
+     "range": [
+      0.045,
+      0.192
+     ],
+     "likely_range_holds": 0.785,
+     "middle_too_high_by": 0.6,
+     "which": [
+      1991,
+      1992,
+      1995,
+      1996,
+      1997,
+      1999,
+      2001,
+      2002,
+      2003,
+      2004,
+      2005,
+      2007,
+      2008,
+      2010,
+      2012,
+      2014,
+      2016,
+      2018,
+      2021,
+      2022,
+      2024
+     ]
+    },
+    "100": {
+     "winters": 22,
+     "winters_better": 14,
+     "cases": 12456,
+     "method": 6.88,
+     "outlook": 6.98,
+     "better_by": 0.014,
+     "range": [
+      -0.013,
+      0.041
+     ],
+     "likely_range_holds": 0.81,
+     "middle_too_high_by": -0.4,
+     "which": [
+      1991,
+      1993,
+      1996,
+      1997,
+      1998,
+      2001,
+      2002,
+      2003,
+      2004,
+      2005,
+      2006,
+      2010,
+      2012,
+      2013,
+      2015,
+      2016,
+      2017,
+      2018,
+      2019,
+      2020,
+      2021,
+      2022
+     ]
+    }
+   }
+  }
  }
 }

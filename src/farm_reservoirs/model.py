@@ -31,6 +31,33 @@ def replay(past: np.ndarray, now: float, day: int, keep: float, fade: float) -> 
     return ahead + keep * np.exp(-k / fade)[None, :] * (now - state(past, day))[:, None]
 
 
+def rain_share(rain: np.ndarray, day: int) -> np.ndarray:
+    """Rain from the day after ``day`` to 31 March in each past winter (rows), as a share of the average of those winters."""
+    total = rain[:, day + 1 : SEASON_LAST + 1].sum(1)
+    return total / total.mean()
+
+
+def rain_case(ahead: np.ndarray, share: np.ndarray, case: float, pull: float, lag: float, width: float) -> tuple[np.ndarray, np.ndarray]:
+    """Turn the replayed winters into winters with ``case`` times the usual rain (0.6, 0.8 or 1).
+
+    A past winter that was wetter than the case is moved down and a drier one up. The move is ``pull`` times the difference in rain on a log
+    scale and grows over about ``lag`` days, because a river does not feel the missing rain at once. Winters with rain near the case count
+    for more: ``width`` says how near. Returns the moved log flows and the weight of each winter (they add up to one).
+    """
+    k = np.arange(1, ahead.shape[1] + 1)
+    move = pull * (np.log(case) - np.log(np.maximum(share, 0.2)))
+    weight = np.exp(-0.5 * ((share - case) / width) ** 2)
+    return ahead + move[:, None] * (1 - np.exp(-k / lag))[None, :], weight / weight.sum()
+
+
+def weighted_quantile(x: np.ndarray, weight: np.ndarray, q) -> np.ndarray:
+    """Quantiles of outcomes that do not all count the same. With equal weights this is numpy's quantile."""
+    order = np.lexsort((weight, x))
+    v, w = np.asarray(x, float)[order], np.asarray(weight, float)[order]
+    at = np.concatenate([[0], np.cumsum((w[1:] + w[:-1]) / 2)])
+    return np.interp(q, at / at[-1], v)
+
+
 def crps(ensemble: np.ndarray, truth: float) -> float:
     """How far a set of outcomes is from what happened, in days. Lower is better; it rewards being both right and definite."""
     e = np.sort(np.asarray(ensemble, float))

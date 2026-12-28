@@ -60,6 +60,25 @@ How much closer it is than the usual winter, with the range we would expect from
 - **The likely range is about right.** It should hold 80% of the time. It held 85% of the time, and 78% after a very dry start.
 - **Giving every river its own settings did not help.** The gain was 20% against 20%, so rivers of the same kind share them.
 
+## If the rest of the winter is dry
+
+For your gauge the tool also gives one line each for a rest of winter with about 100%, 80% and 60% of usual rain. **These are not the Environment Agency's cases**: its 60, 80 and 100 per cent are for
+the whole winter, November to March, and ours are for the rest of it, from the date you ask. We give no chance for any of them.
+
+A line is shown only where it was clearly closer than the outlook in test winters that really had about that much rain. That is hindsight: it tests the what-if, not whether anybody can know the rain.
+It holds for 3 of 15 lines (five Met Office rain regions, three cases each). Everywhere else the tool says why it shows nothing:
+
+| Rain region and rain | Test winters like it | Error, this line | Error, outlook | Gain |
+|---|---|---|---|---|
+| South east region, about 100% | 5 | 7.8 | 8.2 | 6% (4% to 8%) |
+| South west region, about 80% | 6 | 6.3 | 7.7 | 18% (10% to 27%) |
+| North west region, about 100% | 7 | 5.6 | 6.0 | 7% (3% to 11%) |
+
+- **The 60% line is shown nowhere.** Only one or two of the twelve test winters were that dry in any region. In the central region, which holds most of East Anglia, no line passed.
+- **A second look, added after these results**, went over every winter since 1990/91, each scored with settings chosen on other winters. There the 60% line was 41% closer than the outlook (range 26% to 49%)
+  and better in 16 of 17 winters, though its likely range held 71% of the time and not 80%. In the two dry winters of the last twelve it gained nothing clear. So it looks promising, but it did not pass the rule we had set
+  beforehand, and we do not show it.
+
 ## Use it
 
 Not a programmer? The [map](https://air-and-flood-consultants.github.io/farm-reservoirs-england/) needs nothing installed. Pick your gauge and type in your licence. The rest is for whoever looks after your data.
@@ -91,6 +110,13 @@ Chance of pumping the 80,000 m3 you still need at 2,000 m3 a day: 3%. In a usual
 Middle outcome: 22% of it. One winter in ten: 1% or less.
 ```
 
+Then come three lines for the rain, from 1 November to 1 February. At Stapleford each says why it is not shown. For Little Puddle on the River Piddle, on 28 December 2026 with a hands-off flow of 0.154 m3/s and
+the river at 0.086, one reads:
+
+```
+If the rest of the winter is dry, with about 80% of usual rain (some 240 mm in the south west region): 56 of the 93 days above your hands-off flow (likely 13 to 89). In the 6 test winters that had that much rain it was 6.3 days out on average, the outlook above 7.7.
+```
+
 Licences often give megalitres a day: add `--unit mld`. Put `--json` before the command to get every number.
 
 ### With an AI assistant
@@ -115,7 +141,8 @@ If you know of one, please open an issue and we will link to it.
 
 ## Limits
 
-- **It does not forecast rain.** Every past winter counts as equally likely.
+- **It does not forecast rain.** In the outlook every past winter counts as equally likely. The rain lines say what if, not what will be.
+- **A rain region is large.** The rain at your river can differ from the region's. We read the regions from a small Met Office picture, so a line between two of them can be some 10 km out. The tool says when a gauge is that close.
 - **Your licence and the Environment Agency's notices decide, not this tool.** A licence can use another gauge, another measure than the daily mean, a daily and yearly limit, or other dates.
 - **It works from 1 October to 24 March.** It was tested for 1 November to 1 February.
 - **Winters since 1990 stand for this one.** If the climate has moved on, the record lags behind.
@@ -134,10 +161,22 @@ pip install -e ".[build,test]"
 python scripts/fetch_flows.py --raw <folder>
 ```
 ```bash
+python scripts/fetch_rain.py --raw <folder>
+```
+```bash
 python scripts/build_data.py --raw <folder>
 ```
 ```bash
+python scripts/build_rain.py --raw <folder>
+```
+```bash
 python scripts/evaluate.py
+```
+```bash
+python scripts/evaluate_rain.py
+```
+```bash
+python scripts/evaluate_rain_long.py
 ```
 ```bash
 python scripts/make_map.py

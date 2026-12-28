@@ -1,0 +1,144 @@
+{
+ "settings": {
+  "slow": {
+   "pull": 0.5,
+   "lag": 40,
+   "width": 0.1,
+   "rule_power": 0.0
+  },
+  "middle": {
+   "pull": 0.25,
+   "lag": 10,
+   "width": 0.1,
+   "rule_power": 0.25
+  },
+  "fast": {
+   "pull": 0.0,
+   "lag": 10,
+   "width": 0.1,
+   "rule_power": 0.25
+  }
+ },
+ "show": {
+  "SEEP": {
+   "60": "few winters",
+   "80": "not better",
+   "100": "yes"
+  },
+  "SWEP": {
+   "60": "few winters",
+   "80": "yes",
+   "100": "not better"
+  },
+  "CEP": {
+   "60": "few winters",
+   "80": "not better",
+   "100": "not better"
+  },
+  "NWEP": {
+   "60": "few winters",
+   "80": "few winters",
+   "100": "yes"
+  },
+  "NEEP": {
+   "60": "few winters",
+   "80": "not steady",
+   "100": "not better"
+  }
+ },
+ "march": false,
+ "names": {
+  "SEEP": "south east region",
+  "SWEP": "south west region",
+  "CEP": "central region",
+  "NWEP": "north west region",
+  "NEEP": "north east region"
+ },
+ "tests": {
+  "SEEP": {
+   "60": {
+    "winters": 2,
+    "method": 9.4,
+    "outlook": 8.2
+   },
+   "80": {
+    "winters": 6,
+    "method": 7.8,
+    "outlook": 8.2
+   },
+   "100": {
+    "winters": 5,
+    "method": 7.8,
+    "outlook": 8.2
+   }
+  },
+  "SWEP": {
+   "60": {
+    "winters": 1,
+    "method": 3.9,
+    "outlook": 4.5
+   },
+   "80": {
+    "winters": 6,
+    "method": 6.3,
+    "outlook": 7.7
+   },
+   "100": {
+    "winters": 5,
+    "method": 6.9,
+    "outlook": 7.6
+   }
+  },
+  "CEP": {
+   "60": {
+    "winters": 1,
+    "method": 3.9,
+    "outlook": 3.8
+   },
+   "80": {
+    "winters": 6,
+    "method": 7.8,
+    "outlook": 8.1
+   },
+   "100": {
+    "winters": 5,
+    "method": 8.6,
+    "outlook": 8.8
+   }
+  },
+  "NWEP": {
+   "60": {
+    "winters": 1,
+    "method": 4.8,
+    "outlook": 9.6
+   },
+   "80": {
+    "winters": 2,
+    "method": 7.2,
+    "outlook": 8.2
+   },
+   "100": {
+    "winters": 7,
+    "method": 5.6,
+    "outlook": 6.0
+   }
+  },
+  "NEEP": {
+   "60": {
+    "winters": 1,
+    "method": 6.0,
+    "outlook": 7.3
+   },
+   "80": {
+    "winters": 5,
+    "method": 8.7,
+    "outlook": 9.6
+   },
+   "100": {
+    "winters": 7,
+    "method": 6.6,
+    "outlook": 6.8
+   }
+  }
+ }
+}

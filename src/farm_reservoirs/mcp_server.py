@@ -12,7 +12,8 @@ server = MCPServer(
     version=__version__,
     instructions="Outlook for winter pumping from rivers in England into farm reservoirs, from Environment Agency river records. Ask the user for the "
     "gauge and the hands-off flow in their licence; never guess them. Give the likely range with every middle figure, and say that the licence and the "
-    "Environment Agency's notices decide, not this outlook.",
+    "Environment Agency's notices decide, not this outlook. The rain cases are what-ifs, not forecasts: pass on their sentences whole, with their note, "
+    "give no chance for any of them, and do not fill in a case that is not shown.",
 )
 
 

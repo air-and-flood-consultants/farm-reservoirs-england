@@ -14,6 +14,7 @@ import numpy as np
 
 from . import live, tables
 from .model import SEASON_LAST, replay, state
+from .rain import rain_cases
 
 ML_A_DAY = 86.4
 """One cubic metre a second is 86.4 megalitres (thousand cubic metres) a day."""
@@ -166,6 +167,7 @@ def outlook(gauge: str, hands_off: float, unit: str = "m3s", pump_m3_a_day: floa
         "chance_of_no_day_at_all": round(float((days == 0).mean()), 2),
         "river_now": f"lower than on this date in {len(past) - lower} of {len(past)} past winters", "winters_that_started_this_low": [int(y) for y, s in zip(years, start) if s <= np.log(now)],
         "how_sure": _how_sure(r, lower / len(past), day), "note": NOTE,
+        "if_the_rest_of_the_winter_is": rain_cases(gauge, r.kind, ahead, years, day, _date(today, day + 1), np.log(h)),
     }
     if np.quantile(days_usual, 0.9) == 0 or h > 15 * r.q30 or h < max(r.q95 / 2, r.q70 / 30):  # megalitres a day are 86 times cubic metres a second
         out["check"] = CHECK
