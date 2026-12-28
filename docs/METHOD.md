@@ -80,21 +80,50 @@ The settings are those with the lowest error in winters up to 2013/14:
 Nearly all of the gain comes from the weights. The width of 0.1 is the smallest we tried, so a smaller one might do better.
 
 **The test.** The same twelve winters, dates and hands-off flows as above. Rules fixed in writing before any score was seen: 60% stands for winters with 50 to 70% of usual rain, 80% for 70 to
-90%, 100% for 90 to 110%. Each test winter was given the case it really had, never its real share. That is hindsight. A line is shown in a region only with at least three test winters like it, and only
-if the lower end of the range of its gain over the outlook is above zero.
+90%, 100% for 90 to 110%. Each test winter was given the case it really had, never its real share. That is hindsight.
 
-- **All cases together:** 7% (-2% to 14%) closer than the outlook. The likely range held 81% of the time.
-- **Against plain rules on the same rain.** Usual days times the share of rain: 12.6 days of error, far worse. The outlook's days times the share to a power tuned on the older winters: the method was 9% closer than that.
-- **The 60% case:** two test winters in England, 6.9 days against 7.0 for the outlook. By region there were 2, 1, 1, 1 and 1 winters like it, so it is shown nowhere.
-- **Left out.** The test winters were wet. Of all pairs of region and winter at each date, 121 of 240 had 110% of usual rain or more and belong to no case. One had less than 50%. With it counted as a 60% case the gain in England is 6% (-14% to 21%), still not certain.
-- **From 1 March**, scored apart: 6% (-3% to 13%). By our rule that is not enough, so the lines stop after 1 February.
+Two measures are used, and they are not the same:
 
-**Changed after the first results.** The ranges were first drawn at random. Now they are worked out over every possible draw of the winters, which took away the south west at 100%, a case on the edge. And a line must also hold
-with the settings next to the chosen ones. That took away the north east at 80%. Both changes only removed lines. 3 of 15 are left.
+- **The miss of the middle number.** How far the middle number, as the tool prints it, was from the real number of days. This is what a reader takes from "48 days".
+- **The score of the whole spread** (CRPS, as above). It also rewards a narrow range, so a line can gain in it while its middle number is no closer.
+
+The first rule asked for at least three test winters like it in the region, and a gain in the score with the lower end of its range above zero. The results, for all regions, dates and flows together:
+
+| | Middle number, days from what happened | The outlook's | Gain | Gain in the score |
+|---|---|---|---|---|
+| All cases | 11.1 | 11.4 | 2% (-7% to 11%) | 7% (-2% to 14%) |
+| About 100% | 10.9 | 10.8 | -1% (-4% to 2%) | 5% (3% to 7%) |
+| About 80% | 11.5 | 12.3 | 6% (-14% to 23%) | 9% (-9% to 24%) |
+| About 60% (two winters) | 10.8 | 10.6 | -2% (-14% to 11%) | 1% (-14% to 16%) |
+
+So over all of England no case has a middle number that is clearly closer than the outlook's. The likely range held 81% of the time.
+
+- **Against plain rules on the same rain.** Usual days times the share of rain: 17.0 days from what happened, far worse. The outlook's days times the share to a power tuned on the older winters: 11.4 days, about the same as the method. In the score the method was
+  9% closer than that rule.
+- **The 60% case** had 2, 1, 1, 1 and 1 test winters like it in the five regions, so it is shown nowhere. In the south east, the region with two, its middle number was 14.6 days from what happened, against 12.5 for the outlook.
+- **Left out.** The test winters were wet. Of all pairs of region and winter at each date, 121 of 240 had 110% of usual rain or more and belong to no case. One had less than 50%. With it counted as a 60% case the gain in the score in England is 6% (-14% to 21%), still not certain.
+- **From 1 March**, scored apart: 6% (-3% to 13%) in the score. By our rule that is not enough, so the lines stop after 1 February.
+
+**Changed after the first results.** Every change only took lines away.
+
+1. The ranges were first drawn at random. Now they are worked out over every possible draw of the winters, which took away the south west at 100%, a case on the edge.
+2. A line must also hold with the settings next to the chosen ones. That took away the north east at 80%.
+3. A line must also gain in the miss of its middle number. That took away the south east and the north west at 100%: their ranges were narrower, but their middle numbers were no closer (12.0 days against 11.7, and 8.7 against 8.7).
+4. A line must pass, in both measures and with at least three winters, for questions like the one asked: at that time of the winter, at that size of hands-off flow, at the two together, and on that kind of river (slow, in between, fast).
+   Date and flow are the nearest tested ones. A flow above the highest or below the lowest tested one by more than half the step to the next gets no line. The south west at 80%, the only line left, passed for 1 November (used from 1 to 16 November), for the two highest
+   flows, and on rivers that are neither slow nor fast. From 1 January its middle number was 7.3 days from what happened, against 7.1 for the outlook. At the flow passed for 70% of the year it was clearly worse.
+
+Why not judge each date and flow alone? There are 240 such groups, and 88 have three winters or more. With three winters a pass only means that all three were better, which luck does one time in eight. 7 groups pass alone, 2 pass every step.
 
 **A second look, added after these results.** It decides nothing that the tool shows. All winters since 1990/91 were cut into three blocks of twelve. For each block every setting, `keep` and `fade` too, was chosen on the
-other two. Each winter was compared with all the others, also later ones, which real use cannot do. There the 60% case was 41% closer than the outlook (range 26% to 49%): 8.1 days against 13.7, and better in 16 of 17 winters. Its likely range held 71% of the time
-and not 80%, so it is too narrow. The results by region are in `results/metrics.json` under `rain_cases_long`.
+other two. Each winter was compared with all the others, also later ones, which real use cannot do.
+
+- **The 60% case:** the middle number was 12.6 days from what happened, against 20.5 for the outlook. That is 39% closer (range 25% to 46%), and it was better in 15 of 17 winters. In the score it was 41% closer (26% to 49%). Its likely range held 71% of the time
+  and not 80%, so it is too narrow.
+- **The one line that is shown** (south west, 80%, early November): 15.6 days against 23.5 over 8 winters, 34% closer (8% to 48%). Two of the 8 began in 2014 or later, so six are new evidence.
+- **The south west at 80% over all dates, flows and rivers:** 6% closer (-6% to 15%), not certain, which fits with showing it only early in November.
+
+The results by region, date, flow and kind of river are in `results/metrics.json` under `rain_cases` and `rain_cases_long`.
 
 ## Which gauges
 
@@ -123,5 +152,5 @@ days are bridged in a straight line, and a winter with a longer gap is dropped.
 | `data/tests.json` | the few test results that the tool quotes |
 | `data/regions.csv` | the rain region of each gauge and its distance from the nearest line between two regions, in km |
 | `data/rain.npz` | daily rain of each region and past winter, in hundredths of a millimetre |
-| `data/rain_tests.json` | settings of the rain cases, their test, and where each one is shown |
+| `data/rain_tests.json` | settings of the rain cases, their test, and for which regions, dates, flows and rivers each one is shown |
 | `docs/g/*.bin` | the same winters for the web page, in the same steps |

@@ -36,7 +36,8 @@ def main():
     where, tests = tables.regions(), tables.rain_tests()
     codes = list(tests["names"])
     fell = np.array([np.round(tables.rain(c)[0] * 100) for c in codes]).astype("<u2")
-    rain_data = {"settings": tests["settings"], "first": tables.rain(codes[0])[1], "codes": codes, "data": base64.b64encode(fell.tobytes()).decode(), "note": rain.NOT_THEIRS, "hindsight": rain.HINDSIGHT, "near": rain.NEAR,
+    rain_data = {"settings": tests["settings"], "first": tables.rain(codes[0])[1], "codes": codes, "data": base64.b64encode(fell.tobytes()).decode(), "dates": tests["dates"], "flows": tests["flows"],
+                 "words": {"why": rain.WHY_NOT, "kinds": rain.KINDS, "shown": rain.SHOWN, "none": rain.NONE, "note": rain.NOT_THEIRS, "hindsight": rain.HINDSIGHT, "near": rain.NEAR},
                  "regions": {c: {"name": tests["names"][c], "tests": tests["tests"][c], "show": tests["show"][c]} for c in codes}}
     (ROOT / "docs/g").mkdir(parents=True, exist_ok=True)
     for f in (ROOT / "docs/g").glob("*.bin"):
@@ -64,7 +65,7 @@ def main():
             res = {q: (int(np.median((x > np.log(r[q])).sum(1)) + 0.5), int(np.median((past[:, day + 1 :] > np.log(r[q])).sum(1)) + 0.5)) for q in LEVELS}
         points.append([gid, r["name"], r.river if isinstance(r.river, str) else "", round(r.lat, 4), round(r.lon, 4), r.keep, r.fade, r.q30, r.q50, r.q70, None if now is None else round(float(np.exp(now)), 4), day,
                        *[v for q in LEVELS for v in (res.get(q) or (None, None))], r.q95,
-                       "slow" if r.kind < 3 else "fast" if r.kind > 6 else "middle", where.region[gid], int(where.km_to_line[gid] < 10)])
+                       "slow" if r.kind < 3 else "fast" if r.kind > 6 else "middle", where.region[gid], int(where.km_to_line[gid] < 10), r.q20])
         if res:
             rows.append((r["name"], r.river if isinstance(r.river, str) else "", *res["q50"], res["q50"][1] - res["q50"][0], r.lat, r.lon, float((state(past, day) < now).mean())))
     when = int(np.median(lasts))
@@ -116,7 +117,7 @@ function show(){
  t+=`<p><b>${r(o.spread[1])} of the ${o.left} days</b> left to 31 March with the river above that flow (likely ${r(o.spread[0])} to ${r(o.spread[2])}). In a usual winter: ${r(o.usualSpread[1])} (likely ${r(o.usualSpread[0])} to ${r(o.usualSpread[2])}).</p>`;
  if(pump&&need)t+=`<p><b>${pc(o.fill)} chance</b> of pumping the ${need.toLocaleString('en-GB')} m³ you still need. In a usual winter: ${pc(o.fillUsual)}. Middle outcome: ${pc(o.middle)} of it. One winter in ten: ${pc(o.poor)} or less.</p>`;
  t+=`<p class="small">The river is lower than on this date in ${o.n-o.lower} of ${o.n} past winters.</p>`;$('out').innerHTML=t;
- const c=rainCases(RAIN,{region:cur[20],kind:cur[19],near:cur[21]},river,$('when').value,f,h,cur[5],cur[6]);
+ const c=rainCases(RAIN,{region:cur[20],kind:cur[19],near:cur[21],flows:[cur[22],cur[7],cur[8],cur[9]]},river,$('when').value,f,h,cur[5],cur[6]);
  $('rain').innerHTML=c.cases.map(k=>`<p${k.shown?'':' class="small"'}>${k.text.replace(/: (\\d+ of the \\d+ days)/,': <b>$1</b>')}</p>`).join('')+`<p class="small">${c.note}</p>`;
  const W=640,x=v=>120+v/o.left*(W-140),row=(v,y,c,name)=>{const seen={};return `<text x="0" y="${y+4}" font-size="13" fill="#5c5c5c">${name}</text>`+v.map((d,i)=>{const b=Math.round(x(d)/9),n=seen[b]=(seen[b]||0)+1;return `<circle cx="${b*9}" cy="${y-(n-1)*8}" r="4" fill="${c}" stroke="#fff"><title>Winter ${river.years[i]}/${String(river.years[i]+1).slice(2)}: ${d} days</title></circle>`}).join('')};
  const deep=v=>{const s={};let m=0;v.forEach(d=>{const b=Math.round(x(d)/9);s[b]=(s[b]||0)+1;m=Math.max(m,s[b])});return m*8},a=deep(o.days)+14,b=a+deep(o.usual)+26,H=b+34;
@@ -130,14 +131,15 @@ choose(P.findIndex(p=>p[0]===DATA.example.id));
     nice = f"{date.day} {date:%B %Y}"
     opts = "".join(f'<option value="{q}"{" selected" if q == "q50" else ""}>{t}</option>' for q, t in LEVELS.items())
     def cell(c, x):
-        v, s = tests["tests"][c][x], tests["show"][c][x]
-        if s == "few winters":
+        v = tests["tests"][c][x]
+        if v["whole"] == "few winters":
             return f"no, {v['winters']} winter{'' if v['winters'] == 1 else 's'} like it"
-        return f"{'shown' if s == 'yes' else 'no'}, {v['method']} against {v['outlook']}"
+        return f"{'early November only' if v['whole'] == 'yes' else 'no'}, {v['middle_number'][0]} against {v['middle_number'][1]}"
 
     rain_rows = [[tests["names"][c].capitalize(), *[cell(c, x) for x in rain.CASES]] for c in codes]
-    shown, driest = sum(x == "yes" for c in codes for x in tests["show"][c].values()), max(tests["tests"][c]["60"]["winters"] for c in codes)
-    assert not any(tests["show"][c]["60"] == "yes" for c in codes)
+    driest = max(tests["tests"][c]["60"]["winters"] for c in codes)
+    # the words below hold only as long as this is all that is shown
+    assert [(c, x, d, q, s) for c in codes for x, a in tests["show"][c].items() for d, b in a.items() for q, e in b.items() for s, ok in e.items() if ok == "yes"] == [("SWEP", "80", "1 November", q, "middle") for q in ("q20", "q30")]
     body = f"""<style>.ctl{{display:flex;flex-wrap:wrap;gap:12px 18px;margin:0 0 12px;align-items:end}}.ctl label{{font-size:14px;color:var(--ink2);display:grid;gap:4px}}
 input,select,button{{font:inherit;font-size:15px;padding:7px 9px;border:1px solid #b9bec5;border-radius:6px;background:#fff;color:var(--ink);max-width:100%}}button{{cursor:pointer}}.panel{{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:16px}}
 .small{{color:var(--ink2);font-size:14px;margin:6px 0 0}}#out p{{margin:6px 0}}#rain:not(:empty){{border-top:1px solid var(--line);margin-top:12px;padding-top:6px}}#strip{{overflow-x:auto}}#strip svg{{width:100%;min-width:520px;max-width:680px;height:auto;display:block;margin-top:10px}}.scroll{{max-height:460px;overflow:auto}}</style>
@@ -150,7 +152,8 @@ input,select,button{{font:inherit;font-size:15px;padding:7px 9px;border:1px soli
 <h2>How good is it?</h2><p class="lede">Tested on twelve winters it had not seen, 2014/15 to 2025/26, at {m['gauges']:,} gauges. Error in days; lower is better.</p>
 {bars([("Every day like today", m['against_today']['today'], True), ("What usually happens", m['all']['usual'], True), ("This outlook", m['all']['model'], False)], top=max(m['against_today']['today'], 1), fmt="{:.1f}")}
 <p class="lede" style="margin-top:14px">It is {pct('all')} closer than the usual winter: {pct('slow_rivers')} on slow rivers fed by groundwater, {pct('fast_rivers')} on fast ones. After a dry start, in the lowest third for the date, the gain is not certain: {pct('dry_start')} in the country, {pct('east_dry_start')} in the east (an area we chose to look at after the first results), where {dry_now:.0%} of gauges are that low now. It leans to the gloomy side: what it called an even chance happened {m['chance_said_and_seen'][2]['seen']:.0%} of the time.</p>
-<h2>If the rest of the winter is dry: where we can say</h2><p class="lede">Your own licence, above, has a line for about 100%, 80% and 60% of usual rain. We show a line only where it was clearly closer than the outlook in the test winters that really had that much rain, known afterwards. That is {shown} of 15. <b>The 60% line is shown nowhere</b>: no region had more than {driest} test winters that dry. These are not the Environment Agency's cases: its 60, 80 and 100 per cent are for the whole winter, November to March, and ours are for the rest of it. In the table: the error of the line against the error of the outlook, in days; lower is better. A gain that rests on only some of those winters does not count.</p>
+<h2>If the rest of the winter is dry: what we can say</h2><p class="lede">We tested pumping days for a rest of winter with about 100%, 80% and 60% of usual rain, in five rain regions, on the test winters that really had that much rain (known afterwards). <b>From 17 November on we show no such line, because none passed our test against the outlook, which ignores the rain.</b> One of 15 passed in its region, the south west at about 80%, and it held only for questions asked from 1 to 16 November, on rivers that are neither slow nor fast, at the higher hands-off flows. At 60% no region had more than {driest} test winters that dry, too few to test.</p>
+<p class="lede">In the table: how far the middle number was from the real number of pumping days, over all the dates and flows tested, then the same for the outlook. Lower is better. These are not the Environment Agency's cases: its 60, 80 and 100 per cent are for the whole winter, November to March, and ours are for the rest of it.</p>
 {table(["Rain region", "About 100% of usual rain", "About 80%", "About 60%"], rain_rows)}
 <h2>Where the outlook has fallen most</h2><p class="lede">Days to 31 March above the flow that the river passes for half of the year. {nice}. Some of these gauges are below a reservoir or a sluice, where people decide the flow.</p>
 <div class="scroll">{table(["Gauge", "River", "Middle outlook", "Usual winter", "Days fewer"], [[x[0], x[1], x[2], x[3], x[4]] for x in worst])}</div>"""
@@ -171,7 +174,7 @@ input,select,button{{font:inherit;font-size:15px;padding:7px 9px;border:1px soli
         footer="An outlook from past winters, not a forecast of rain and not advice on a licence. Your licence and the Environment Agency's notices decide whether you may pump. Choosing a gauge keeps your "
         "figures in this browser; the button asks the Environment Agency's service for that gauge's flow. Uses Environment Agency river flow data from the Hydrology data service, "
         "&copy; Environment Agency copyright and database right 2026, under the Open Government Licence v3.0, and Met Office HadUKP rain, www.metoffice.gov.uk/hadobs, "
-        "&copy; Crown copyright, under the same licence. Built by Air &amp; Flood Consultants. Code: Apache 2.0.",
+        "&copy; Crown copyright, under the Open Government Licence. Built by Air &amp; Flood Consultants. Code: Apache 2.0.",
         centre=(52.9, -1.4), zoom=6,
     )
     (ROOT / "docs/index.html").write_text(page)

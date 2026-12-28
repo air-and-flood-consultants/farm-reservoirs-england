@@ -62,22 +62,27 @@ How much closer it is than the usual winter, with the range we would expect from
 
 ## If the rest of the winter is dry
 
-For your gauge the tool also gives one line each for a rest of winter with about 100%, 80% and 60% of usual rain. **These are not the Environment Agency's cases**: its 60, 80 and 100 per cent are for
-the whole winter, November to March, and ours are for the rest of it, from the date you ask. We give no chance for any of them.
+**From 17 November on we cannot say it better than the outlook does, so for the rest of this winter the tool shows no rain line.** It gives the reason for your gauge instead.
 
-A line is shown only where it was clearly closer than the outlook in test winters that really had about that much rain. That is hindsight: it tests the what-if, not whether anybody can know the rain.
-It holds for 3 of 15 lines (five Met Office rain regions, three cases each). Everywhere else the tool says why it shows nothing:
+We built one line each for a rest of winter with about 100%, 80% and 60% of usual rain, and tested them on the test winters that really had that much rain. That is hindsight: it tests the what-if, not
+whether anybody can know the rain. **These are not the Environment Agency's cases**: its 60, 80 and 100 per cent are for the whole winter, November to March, and ours are for the rest of it, from the date you ask.
+We give no chance for any of them.
 
-| Rain region and rain | Test winters like it | Error, this line | Error, outlook | Gain |
+A line is shown only where it was clearly closer to what happened than the outlook, for questions like yours: the same rain region, kind of river, time of the winter and size of hands-off flow. Of 15 lines (five Met
+Office rain regions, three cases each) one passed in its region, and only early in November:
+
+| South west region, about 80% of usual rain, asked from 1 to 16 November, rivers neither slow nor fast | Test winters like it | Middle number, days from what happened | The outlook's | Gain |
 |---|---|---|---|---|
-| South east region, about 100% | 5 | 7.8 | 8.2 | 6% (4% to 8%) |
-| South west region, about 80% | 6 | 6.3 | 7.7 | 18% (10% to 27%) |
-| North west region, about 100% | 7 | 5.6 | 6.0 | 7% (3% to 11%) |
+| Hands-off flow near the one passed 20% of the year | 3 | 15.8 | 28.4 | 44% (33% to 54%) |
+| Hands-off flow near the one passed 30% of the year | 3 | 16.2 | 27.5 | 41% (22% to 48%) |
 
-- **The 60% line is shown nowhere.** Only one or two of the twelve test winters were that dry in any region. In the central region, which holds most of East Anglia, no line passed.
-- **A second look, added after these results**, went over every winter since 1990/91, each scored with settings chosen on other winters. There the 60% line was 41% closer than the outlook (range 26% to 49%)
-  and better in 16 of 17 winters, though its likely range held 71% of the time and not 80%. In the two dry winters of the last twelve it gained nothing clear. So it looks promising, but it did not pass the rule we had set
-  beforehand, and we do not show it.
+Three winters are few, and the days are over all rivers of the region.
+
+- **The 60% line is shown nowhere.** Only one or two of the twelve test winters were that dry in any region. In the south east, which had two, the line was worse than the outlook: 14.6 days from what happened, against 12.5.
+- **In the central region, which holds most of East Anglia, no line passed.**
+- **A second look, added after these results**, went over every winter since 1990/91, each scored with settings chosen on other winters. There the middle number of the 60% line was 12.6 days from what happened, against 20.5 for
+  the outlook. That is 39% closer (range 25% to 46%), and it was better in 15 of 17 winters, though its likely range held 71% of the time and not 80%. So it looks promising, but it did not pass the rule we had set beforehand, and
+  we do not show it.
 
 ## Use it
 
@@ -110,11 +115,16 @@ Chance of pumping the 80,000 m3 you still need at 2,000 m3 a day: 3%. In a usual
 Middle outcome: 22% of it. One winter in ten: 1% or less.
 ```
 
-Then come three lines for the rain, from 1 November to 1 February. At Stapleford each says why it is not shown. For Little Puddle on the River Piddle, on 28 December 2026 with a hands-off flow of 0.154 m3/s and
-the river at 0.086, one reads:
+Then come three lines for the rain. At this time of the winter each says why it is not shown. At Stapleford, for example:
 
 ```
-If the rest of the winter is dry, with about 80% of usual rain (some 240 mm in the south west region): 56 of the 93 days above your hands-off flow (likely 13 to 89). In the 6 test winters that had that much rain it was 6.3 days out on average, the outlook above 7.7.
+If the rest of the winter is dry, with about 80% of usual rain: not shown. In the central region it was not clearly better than the outlook above in the 6 test winters that had that much rain.
+```
+
+Early in November one can be shown in the south west. For Greenham on the River Tone, on 10 November 2026 with a hands-off flow of 1.0 m3/s and the river at 0.284 (made-up figures):
+
+```
+If the rest of the winter is dry, with about 80% of usual rain (some 400 mm in the south west region): 56 of the 141 days above your hands-off flow (likely 36 to 86). In the 3 test winters that had that much rain, asked around 1 November at a hands-off flow like yours, the middle number was 16.2 days from what happened on average, and that of the outlook above 27.5.
 ```
 
 Licences often give megalitres a day: add `--unit mld`. Put `--json` before the command to get every number.
@@ -189,5 +199,5 @@ The first step takes about half an hour, because the service asks for one reques
 
 ## Licence
 
-Code: Apache 2.0. Data: Open Government Licence v3.0, see [DATA-LICENCES.md](DATA-LICENCES.md). Made by [Air & Flood Consultants](https://www.airandfloodconsultants.co.uk), who write flood
+Code: Apache 2.0. Data: Open Government Licence, see [DATA-LICENCES.md](DATA-LICENCES.md). Made by [Air & Flood Consultants](https://www.airandfloodconsultants.co.uk), who write flood
 risk and drainage reports.

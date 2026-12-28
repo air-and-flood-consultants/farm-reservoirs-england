@@ -14,8 +14,8 @@ Attribution to keep if you reuse the tables:
 
 > Uses Environment Agency data from the Hydrology data service, © Environment Agency copyright and database right 2026. Contains OS data
 > © Crown copyright and database right 2026. Contains Royal Mail data © Royal Mail copyright and database right 2026. Contains National
-> Statistics data © Crown copyright and database right 2026. Contains Met Office HadUKP data, www.metoffice.gov.uk/hadobs, © Crown
-> copyright. Licensed under the Open Government Licence v3.0.
+> Statistics data © Crown copyright and database right 2026. Licensed under the Open Government Licence v3.0. Contains Met Office HadUKP
+> data, www.metoffice.gov.uk/hadobs, © Crown copyright, licensed under the Open Government Licence.
 
 The Met Office asks users of HadUKP to cite: Alexander, L.V. and Jones, P.D. (2001), Updated precipitation series for the U.K. and discussion of
 recent extremes, Atmospheric Science Letters, doi:10.1006/asle.2001.0025.

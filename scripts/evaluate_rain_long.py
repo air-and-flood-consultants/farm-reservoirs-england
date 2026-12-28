@@ -9,13 +9,15 @@ real use cannot do. It adds "rain_cases_long" to results/metrics.json. Run it af
 
 from __future__ import annotations
 
+import argparse
 import json
 import time
 from concurrent.futures import ProcessPoolExecutor
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
-from evaluate_rain import CASES, DATES, FULL, GRID, LEVELS, ROOT, all_days, case_of, gain, score, scores, tables
+from evaluate_rain import CASES, DATES, FULL, GRID, LEVELS, ROOT, all_days, case_of, gain, middle, off, score, scores, tables
 from farm_reservoirs.model import FADE, KEEP, SEASON_LAST, rain_case, replay, state, weighted_quantile
 
 BLOCKS = {"1990 to 2001": range(1990, 2002), "2002 to 2013": range(2002, 2014), "2014 to 2025": range(2014, 2026)}
@@ -76,13 +78,15 @@ def test(job):
         for lev, q, y in zip(LEVELS, h, truth):
             mine, base = (x > q).sum(1), (ahead > q).sum(1)
             lo, mid, hi = weighted_quantile(mine, u, [0.1, 0.5, 0.9])
-            out.append((row, year, name, case, lev, score(mine, u, y), score(base, np.ones(len(base)), y), float(lo - 0.5 <= y <= hi + 0.5), mid - y))
+            same = np.ones(len(base))
+            out.append((row, year, name, case, lev, score(mine, u, y), score(base, same, y), float(lo - 0.5 <= y <= hi + 0.5), mid - y, off(mine, u, y), off(base, same, y)))
     return out
 
 
-def main():
+def work():
+    """The slow part: choose the settings of each block on the other two, then score every winter."""
     start = time.time()
-    g = tables.gauges().reset_index(drop=True).merge(tables.regions().reset_index(), on="id", how="left", validate="one_to_one")
+    g =tables.gauges().reset_index(drop=True).merge(tables.regions().reset_index(), on="id", how="left", validate="one_to_one")
     rec = [r[[*LEVELS, "region"]].to_dict() for _, r in g.iterrows()]
     speed = np.where(g.kind < 3, "slow", np.where(g.kind > 6, "fast", "middle"))
     third = list(range(0, len(g), 3))  # settings are chosen on every third gauge, which saves time; all gauges are tested
@@ -100,18 +104,35 @@ def main():
         chosen = {(b, s): GRID[c[speed[third] == s][:, b].sum((0, 1)).argmin()] for b in range(3) for s in ("slow", "middle", "fast")}
         print(chosen, f"{time.time() - start:.0f} s", flush=True)
         rows = [x for k in pool.map(test, [(i, rec[i], mine(i), [chosen[b, speed[i]] for b in range(3)]) for i in range(len(g))], chunksize=8) for x in k]
-    t = pd.DataFrame(rows, columns="row winter date case level cases_method outlook inside miss".split())
-    t["region"] = g.region.to_numpy()[t.row]
-    brief = lambda k: {**gain(k), "likely_range_holds": round(float(k.inside.mean()), 3), "middle_too_high_by": round(float(k.miss.mean()), 1)}  # noqa: E731
+    t = pd.DataFrame(rows, columns="row winter date case level cases_method outlook inside miss off outlook_off".split())
+    t["region"], t["speed"] = g.region.to_numpy()[t.row], speed[t.row]
+    print(f"{time.time() - start:.0f} s", flush=True)
+    return t
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("--keep", type=Path, help="keep the scores of every case in this file, or use them if the file is there: only the tables are worked out again")
+    keep = ap.parse_args().keep
+    if keep and keep.exists():
+        t = pd.read_pickle(keep)
+    else:
+        t = work()
+        if keep:
+            t.to_pickle(keep)
+    brief = lambda k: {**gain(k), "middle_number": middle(k), "likely_range_holds": round(float(k.inside.mean()), 3), "middle_too_high_by": round(float(k.miss.mean()), 1)}  # noqa: E731
     gone = lambda x: f"{x:.0%}".rstrip("%")  # noqa: E731
-    out = {"england": {gone(x): sample(t[t.case == x], brief) for x in CASES}, "by_region": {r: {gone(x): sample(t[(t.region == r) & (t.case == x)], brief) for x in CASES} for r in FULL}}
+    dry = t[t.case == 0.6]
+    out = {"england": {gone(x): sample(t[t.case == x], brief) for x in CASES}, "by_region": {r: {gone(x): sample(t[(t.region == r) & (t.case == x)], brief) for x in CASES} for r in FULL},
+           "60_by_date": {d: sample(dry[dry.date == d], brief) for d, _ in FOUR}, "60_by_flow": {q: sample(dry[dry.level == q], brief) for q in LEVELS}, "60_by_kind": {s: sample(dry[dry.speed == s], brief) for s in ("slow", "middle", "fast")},
+           "60_from_1_january_by_region": {r: sample(dry[(dry.date == "1 January") & (dry.region == r)], brief) for r in FULL},
+           "the_line_that_is_shown": {"south west, 80%, 1 November, two highest flows, middle rivers": sample(t[(t.region == "SWEP") & (t.case == 0.8) & (t.date == "1 November") & t.level.isin(["q20", "q30"]) & (t.speed == "middle")], brief)}}
     m = json.loads((ROOT / "results/metrics.json").read_text())
     m["rain_cases_long"] = out
     (ROOT / "results/metrics.json").write_text(json.dumps(m, indent=1))
-    for name, d in [("england", out["england"]), *out["by_region"].items()]:
+    for name, d in [("england", out["england"]), *out["by_region"].items(), *[(k, v) for k, v in out.items() if k.startswith(("60", "the"))]]:
         for x, v in d.items():
             print(name, x, v)
-    print(f"{time.time() - start:.0f} s")
 
 
 def sample(k, brief):

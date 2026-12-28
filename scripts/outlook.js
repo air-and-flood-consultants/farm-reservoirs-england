@@ -78,28 +78,38 @@ function dayAfter(iso) {
   return `${d.getUTCDate()} ${MONTHS[d.getUTCMonth()]} ${d.getUTCFullYear()}`;
 }
 
-// where: {region, kind, near}: the rain region's code, slow, middle or fast, and whether the gauge is within 10 km of the line to the next region.
+const fill = (text, words) => text.replace(/\{(\w+)\}/g, (_, k) => words[k]);
+
+// Which of the tested flows (logs, highest first) is nearest. -1 if it is outside them by more than half the step to the next one.
+function flowBand(t, h) {
+  const n = t.length;
+  if (h > t[0] + (t[0] - t[1]) / 2 + 1e-9 || h < t[n - 1] - (t[n - 2] - t[n - 1]) / 2 - 1e-9) return -1;
+  const far = t.map(x => Math.round(Math.abs(x - h) * 1e9));
+  return far.indexOf(Math.min(...far));
+}
+
+// where: {region, kind, near, flows}: the rain region's code, slow, middle or fast, whether the gauge is within 10 km of the line to the next region, and the
+// flows it passes for 20, 30, 50 and 70% of the year. The words are those of rain.py, in rain.words.
 function rainCases(rain, where, river, iso, now, handsOff, keep, fade) {
   const day = position(iso), R = rain.regions[where.region], s = rain.settings[where.kind], left = LAST - day, h = Math.log(handsOff), start = Math.log(Math.max(now, 0.001));
   const fell = R.rows.map(r => { let t = 0; for (let d = day + 1; d <= LAST; d++) t += r[d]; return t / 100; }), usual = fell.reduce((a, b) => a + b, 0) / fell.length;
   const share = river.years.map(y => fell[y - rain.first] / usual);
+  const W = rain.words, some = n => n ? 'only ' + n : 'none', band = flowBand(where.flows.map(Math.log), h), flow = rain.flows[band];
+  const date = Object.keys(rain.dates).reduce((a, b) => Math.abs(rain.dates[b] - day) < Math.abs(rain.dates[a] - day) ? b : a);
   const cases = RAIN_CASES.map(([key, part, words]) => {
-    const m = R.tests[key], show = R.show[key], head = `If the rest of the winter is ${words}`, no = text => ({ percent: +key, shown: false, text: `${head}: not shown. ${text}` });
-    if (day < 32 || day > 124) return no('The rain cases were tested for dates from 1 November to 1 February, not for this one.');
-    if (show === 'few winters') return no(`Of the twelve winters in our test, ${m.winters ? 'only ' + m.winters : 'none'} had that much rain in the ${R.name}, too few to test it.`);
-    if (show === 'not better') return no(`In the ${R.name} it was not clearly better than the outlook above in the ${m.winters} test winters that had that much rain.`);
-    if (show !== 'yes') return no(`In the ${R.name} its gain in the test went away when a setting was changed a little.`);
-    const w = share.map(x => Math.exp(-0.5 * ((x - part) / s.width) ** 2)), days = river.rows.map((r, i) => {
+    const m = R.tests[key], head = `If the rest of the winter is ${words}`, answer = day < 32 || day > 124 ? 'date' : band < 0 ? 'flow' : R.show[key][date][flow][where.kind];
+    if (answer !== 'yes') return { percent: +key, shown: false, text: `${head}: not shown. ${fill(W.why[answer], { region: R.name, n: m.winters, winters: some(m.winters), winters_on_date: some(m.winters_by_date[date]), date, kind: W.kinds[where.kind] })}` };
+    const w= share.map(x => Math.exp(-0.5 * ((x - part) / s.width) ** 2)), days = river.rows.map((r, i) => {
       const gap = keep * (start - state(r, day)), move = s.pull * (Math.log(part) - Math.log(Math.max(share[i], 0.2)));
       let n = 0;
       for (let d = day + 1; d <= LAST; d++) if (r[d] + gap * Math.exp(-(d - day) / fade) + move * (1 - Math.exp(-(d - day) / s.lag)) > h) n++;
       return n;
     });
     const [lo, mid, hi] = weightedQuantile(days, w, [0.1, 0.5, 0.9]).map(v => Math.floor(v + 0.5)), mm = Math.floor(usual * part / 10 + 0.5) * 10;
-    return { percent: +key, shown: true, days: [lo, mid, hi], text: `${head} (some ${mm} mm in the ${R.name}): ${mid} of the ${left} days above your hands-off flow (likely ${lo} to ${hi}). In the ${m.winters} test winters that had that much rain it was ${m.method.toFixed(1)} days out on average, the outlook above ${m.outlook.toFixed(1)}.` };
+    const [line, other] = m.by_date_and_flow[date][flow].map(v => v.toFixed(1));
+    return { percent: +key, shown: true, days: [lo, mid, hi], text: `${head} ${fill(W.shown, { mm, region: R.name, middle: mid, left, low: lo, high: hi, winters_on_date: m.winters_by_date[date], date, line, outlook: other })}` };
   });
-  let note = rain.note.replace('{since}', dayAfter(iso));
-  if (cases.some(c => c.shown)) note += rain.hindsight + (where.near ? rain.near.replace('{name}', R.name) : '');
+  const any = cases.some(c => c.shown), note = (any ? '' : W.none) + fill(W.note, { since: dayAfter(iso) }) + (any ? W.hindsight + (where.near ? fill(W.near, { name: R.name }) : '') : '');
   return { region: R.name, cases, note };
 }
-if (typeof module !== 'undefined') module.exports = { unpack, position, outlook, quantile, rainCases, unpackRain, weightedQuantile };
+if (typeof module !== 'undefined') module.exports = { unpack, position, outlook, quantile, rainCases, unpackRain, weightedQuantile, flowBand };

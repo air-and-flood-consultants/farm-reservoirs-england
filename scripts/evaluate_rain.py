@@ -38,6 +38,23 @@ POWER = (0.0, 0.25, 0.5, 0.75, 1.0, 1.25, 1.5)
 FULL = ["SEEP", "SWEP", "CEP", "NWEP", "NEEP"]
 NAMES = {"SEEP": "south east region", "SWEP": "south west region", "CEP": "central region", "NWEP": "north west region", "NEEP": "north east region"}
 MIN_WINTERS = 3
+KINDS = ("slow", "middle", "fast")
+NEAR = ("less pull", "more pull", "wider", "other lag")
+
+
+def next_to(p, lag, width):
+    """The settings one step from the chosen ones, in the order of NEAR."""
+    out = []
+    for dp, dw, turn in ((-1, 0, False), (1, 0, False), (0, 1, False), (0, 0, True)):
+        pull = PULL[min(max(PULL.index(p) + dp, 0), len(PULL) - 1)]
+        t = LAG[1 - LAG.index(lag)] if turn else lag
+        out.append((pull, t if pull else LAG[0], WIDTH[min(WIDTH.index(width) + dw, len(WIDTH) - 1)]))
+    return out
+
+
+def off(x, w, y):
+    """How far the middle number, rounded as the tool prints it, was from the real number of days. This is the "days from what happened" of the sentences."""
+    return abs(int(weighted_quantile(x, w, 0.5) + 0.5) - int(y))
 
 
 def case_of(share):
@@ -98,7 +115,7 @@ def one_gauge(job):
             case = case_of(real) or (0.6 if chosen is not None and real < 0.5 else None)  # under half is scored apart, against us
             if case is None:
                 if chosen is not None:
-                    out.append((row, year, name, None, real, "", np.nan) + (np.nan,) * 10 + (None,))
+                    out.append((row, year, name, None, real, "", np.nan) + (np.nan,) * 14 + (None, None))
                 continue
             use = before & ok
             share = fell[use] / fell[before].mean()
@@ -113,19 +130,21 @@ def one_gauge(job):
             p, g, w, z = chosen
             x, u = rain_case(ahead, share, case, p, g, w)
             x0, _ = rain_case(past[:, day + 1 :], share, case, p, g, w)
+            close = [rain_case(ahead, share, case, *s) for s in next_to(p, g, w)]
             every = scores(all_days(ahead, share, case, h), truth, share, case).astype(np.float32)
             for j, (lev, q, y) in enumerate(zip(LEVELS, h, truth)):
                 mine, base, usual, dry = (x > q).sum(1), (ahead > q).sum(1), (past[:, day + 1 :] > q).sum(1), (x0 > q).sum(1)
                 lo, mid, hi = weighted_quantile(mine, u, [0.1, 0.5, 0.9])
                 blo, bhi = np.quantile(base, [0.1, 0.9])
                 out.append((row, year, name, case, real, lev, y, score(mine, u, y), score(base, same, y), score(usual, same, y), score(usual * case, same, y), score(base * case, same, y),
-                            score(base * case**z, same, y), score(dry, u, y), float(lo - 0.5 <= y <= hi + 0.5), float(blo - 0.5 <= y <= bhi + 0.5), mid - y, every[:, j]))
+                            score(base * case**z, same, y), score(dry, u, y), float(lo - 0.5 <= y <= hi + 0.5), float(blo - 0.5 <= y <= bhi + 0.5), mid - y,
+                            off(mine, u, y), off(base, same, y), off(usual * case, same, y), off(base * case**z, same, y), every[:, j], [off((k > q).sum(1), v, y) for k, v in close]))
     if chosen is None:
         return sum(x[0] for x in out), sum(x[1] for x in out), len(out)
     return out
 
 
-COLUMNS = "row winter date case real level truth cases_method outlook usual usual_times_share outlook_times_share outlook_times_tuned_share rain_only inside outlook_inside miss every".split()
+COLUMNS = "row winter date case real level truth cases_method outlook usual usual_times_share outlook_times_share outlook_times_tuned_share rain_only inside outlook_inside miss off outlook_off usual_times_share_off tuned_share_off every near_off".split()
 RIVALS = COLUMNS[8:14]
 
 
@@ -146,29 +165,34 @@ def gain_range(a, b):
     if len(a) < 2:
         return None
     k, chance = draws(len(a))
-    x = 1 - (k @ a) / (k @ b)
+    mine, other = k @ np.asarray(a, float), k @ np.asarray(b, float)
+    x = 1 - np.divide(mine, other, out=np.where(mine > 0, np.inf, 1.0), where=other > 0)  # nothing to gain in a draw where the outlook had no error at all
     o = np.argsort(x, kind="stable")
     at = np.cumsum(chance[o])
     return [round(float(x[o][min(np.searchsorted(at, q), len(x) - 1)]), 3) for q in (0.025, 0.975)]
 
 
+def by_winter(k, *columns):
+    return [k.groupby("winter")[c].sum().to_numpy(float) for c in columns]
+
+
 def nearby(k, chosen):
-    """The gain with the settings next to the chosen ones (one step in pull or width, the other lag), changed for all three kinds of river at once."""
-    e = np.stack(k.every)
-    w = k.winter.to_numpy()
-    b = pd.Series(k.outlook.to_numpy(float)).groupby(w).sum().to_numpy()
+    """The gain with the settings next to the chosen ones, changed for all three kinds of river at once: in the score of the whole spread and in the miss of the middle number."""
+    every, near_off = np.stack(k.every), np.stack(k.near_off)
+    pick = {s: [GRID.index(x) for x in next_to(*chosen[s])] for s in chosen}
+    at = np.array([pick[s] for s in k.speed])
     out = {}
-    for name, dp, dw, turn in (("less pull", -1, 0, False), ("more pull", 1, 0, False), ("wider", 0, 1, False), ("other lag", 0, 0, True)):
-        mine = np.empty(len(k))
-        for s, (p, lag, width) in chosen.items():
-            pull = PULL[min(max(PULL.index(p) + dp, 0), len(PULL) - 1)]
-            t = LAG[1 - LAG.index(lag)] if turn else lag
-            pick = GRID.index((pull, t if pull else LAG[0], WIDTH[min(WIDTH.index(width) + dw, len(WIDTH) - 1)]))
-            m = (k.speed == s).to_numpy()
-            mine[m] = e[m, pick]
-        a = pd.Series(mine).groupby(w).sum().to_numpy()
-        out[name] = {"better_by": round(float(1 - a.sum() / b.sum()), 3), "range": gain_range(a, b)}
+    for i, name in enumerate(NEAR):
+        a, b, c, d = by_winter(k.assign(a=every[np.arange(len(k)), at[:, i]], c=near_off[:, i]), "a", "outlook", "c", "outlook_off")
+        out[name] = {"better_by": round(float(1 - a.sum() / b.sum()), 3), "range": gain_range(a, b), "off_better_by": round(float(1 - c.sum() / d.sum()), 3), "off_range": gain_range(c, d)}
     return out
+
+
+def middle(c, against="outlook_off"):
+    """How far the middle number was from what happened, in days, against the outlook's middle number."""
+    a, b = by_winter(c, "off", against)
+    return {"line": round(float(c.off.mean()), 1), "outlook": round(float(c[against].mean()), 1), "winters": len(a), "winters_better": int((a < b).sum()),
+            "better_by": round(float(1 - a.sum() / b.sum()), 3) if b.sum() else 0.0, "range": gain_range(a, b)}
 
 
 def gain(c, against="outlook"):
@@ -179,18 +203,44 @@ def gain(c, against="outlook"):
 
 
 def full(c):
-    return {**gain(c), "rivals": {k: round(float(c[k].mean()), 2) for k in RIVALS}, "better_than_tuned_rule": gain(c, "outlook_times_tuned_share")["better_by"],
+    return {**gain(c), "middle_number": middle(c), "middle_number_rivals": {k: round(float(c[k].mean()), 1) for k in ("usual_times_share_off", "tuned_share_off")},
+            "middle_number_than_tuned_rule": middle(c, "tuned_share_off")["better_by"], "rivals": {k: round(float(c[k].mean()), 2) for k in RIVALS}, "better_than_tuned_rule": gain(c, "outlook_times_tuned_share")["better_by"],
             "better_than_tuned_rule_range": gain(c, "outlook_times_tuned_share")["range"], "likely_range_holds": round(float(c.inside.mean()), 3),
             "outlook_range_holds": round(float(c.outlook_inside.mean()), 3), "middle_too_high_by": round(float(c.miss.mean()), 1)}
 
 
-def verdict(res):
-    """May this case be shown in this region? The last condition was added after the first results; it can only take cases away."""
-    if res["winters"] < MIN_WINTERS:
+def passes(k):
+    """At least three winters, and clearly closer than the outlook both in the miss of the middle number and in the score of the whole spread."""
+    if k.winter.nunique() < MIN_WINTERS:
         return "few winters"
-    if res["range"][0] <= 0:
-        return "not better"
-    return "yes" if min(v["range"][0] for v in res["nearby_settings"].values()) > 0 else "not steady"
+    a, b, c, d = by_winter(k, "cases_method", "outlook", "off", "outlook_off")
+    return "yes" if gain_range(a, b)[0] > 0 and gain_range(c, d)[0] > 0 else "not better"
+
+
+def verdicts(k, near):
+    """May this case be shown in this region? One answer for each date, flow and kind of river: "yes", or the first reason why not.
+
+    A line has to pass in every group the question falls in: the region, the kind of river, the date, the flow, and date and flow together. The small groups
+    alone would not do: with three winters a pass only means that all three were better, which luck does one time in eight. All but the region was added
+    after the first results; it can only take lines away.
+    """
+    whole = passes(k)
+    if whole == "yes" and min(min(v["range"][0], v["off_range"][0]) for v in near.values()) <= 0:
+        whole = "not steady"
+    kind = {s: passes(k[k.speed == s]) for s in KINDS}
+    flow = {q: passes(k[k.level == q]) for q in LEVELS}
+    out, alone, date = {}, {}, {}
+    for d in list(DATES)[:4]:
+        now = k[k.date == d]
+        date[d], out[d], alone[d] = passes(now), {}, {}
+        for q in LEVELS:
+            alone[d][q] = passes(now[now.level == q])
+            out[d][q] = {}
+            for s in KINDS:
+                steps = [("few winters", whole == "few winters"), ("few on this date", date[d] == "few winters"), ("not better", whole == "not better"), ("not steady", whole == "not steady"),
+                         ("not on this kind", kind[s] != "yes"), ("not on this date", date[d] != "yes"), ("not at this flow", flow[q] != "yes"), ("not at this date and flow", alone[d][q] != "yes")]
+                out[d][q][s] = next((name for name, stop in steps if stop), "yes")
+    return {"whole": whole, "by_kind": kind, "by_date": date, "by_flow": flow, "alone": alone, "show": out}
 
 
 def work(g, speed):
@@ -205,7 +255,7 @@ def work(g, speed):
         loss, plain = np.array([x[0] for x in got]), np.array([x[1] for x in got])
         chosen, power = {}, {}
         base = GRID.index((0.0, LAG[0], 100.0))  # this is the present outlook
-        for s in ("slow", "middle", "fast"):
+        for s in KINDS:
             m = speed == s
             chosen[s], power[s] = GRID[loss[m].sum(0).argmin()], POWER[plain[m].sum(0).argmin()]
             best = loss[m].sum(0) / loss[m].sum(0)[base]
@@ -240,36 +290,54 @@ def main():
     c["low"] = c.real < 0.5
     main_, march = c[~late.reindex(c.index) & ~c.low], c[late.reindex(c.index) & ~c.low]
     lab = lambda x: f"{x:.0%}".rstrip("%")  # noqa: E731
-    show, regions = {}, {}
+    show, regions, passed, brief_tests = {}, {}, {}, {}
+    four = list(DATES)[:4]
+    two = lambda z: {"score": gain(z), "middle_number": middle(z)} if len(z) else {"winters": 0}  # noqa: E731
     for reg in FULL:
-        regions[reg] = {}
+        regions[reg], passed[reg], show[reg], brief_tests[reg] = {}, {}, {}, {}
         for x in CASES:
             k = main_[(main_.region == reg) & (main_.case == x)]
-            res = full(k) if len(k) else {"winters": 0}
-            if len(k):
-                res["winters_by_date"] = {d: int(k[k.date == d].winter.nunique()) for d in list(DATES)[:4]}
-                res["nearby_settings"] = nearby(k, chosen)
-                res["which"] = sorted(int(y) for y in k.winter.unique())
-            regions[reg][lab(x)] = res
-            show.setdefault(reg, {})[lab(x)] = verdict(res)
+            res = full(k)
+            res["winters_by_date"] = {d: int(k[k.date == d].winter.nunique()) for d in four}
+            res["nearby_settings"] = nearby(k, chosen)
+            res["which"] = sorted(int(y) for y in k.winter.unique())
+            res["by_date"] = {d: two(k[k.date == d]) for d in four}
+            res["by_flow"] = {q: two(k[k.level == q]) for q in LEVELS}
+            res["by_kind"] = {s: two(k[k.speed == s]) for s in KINDS}
+            res["by_date_and_flow"] = {d: {q: two(k[(k.date == d) & (k.level == q)]) for q in LEVELS} for d in four}
+            v = verdicts(k, res["nearby_settings"])
+            regions[reg][lab(x)], show[reg][lab(x)] = res, v.pop("show")
+            passed[reg][lab(x)] = v
+            brief_tests[reg][lab(x)] = {"winters": res["winters"], "whole": v["whole"], "winters_by_date": res["winters_by_date"], "middle_number": [res["middle_number"]["line"], res["middle_number"]["outlook"]],
+                                        "by_date_and_flow": {d: {q: [z["middle_number"]["line"], z["middle_number"]["outlook"]] for q, z in f.items() if "middle_number" in z} for d, f in res["by_date_and_flow"].items()}}
+    each = [(r, x, d, q) for r in FULL for x in show[r] for d in four for q in LEVELS]
+    alone = [passed[r][x]["alone"][d][q] for r, x, d, q in each]
+    count = {"lines": len(FULL) * len(CASES), "lines_that_pass_in_their_region": sum(v["whole"] == "yes" for d in passed.values() for v in d.values()), "groups": len(each),
+             "groups_with_three_winters": sum(a != "few winters" for a in alone), "groups_that_pass_alone": alone.count("yes"), "groups_shown_for_some_river": sum("yes" in show[r][x][d][q].values() for r, x, d, q in each)}
     out = {
         "settings": {s: {"pull": k[0], "lag": k[1], "width": k[2], "rule_power": power[s]} for s, k in chosen.items()},
         "not_in_a_case": out_of, "all": full(main_), "england": {lab(x): full(main_[main_.case == x]) for x in CASES},
         "under_70_with_the_driest": full(c[~late.reindex(c.index) & (c.case == 0.6)]),
-        "by_speed": {s: {lab(x): full(main_[(main_.speed == s) & (main_.case == x)]) for x in CASES} for s in ("slow", "middle", "fast")},
-        "by_region": regions, "by_date": {d: full(main_[main_.date == d]) for d in list(DATES)[:4]}, "march": full(march), "show": show,
+        "by_speed": {s: {lab(x): full(main_[(main_.speed == s) & (main_.case == x)]) for x in CASES} for s in KINDS},
+        "by_region": regions, "by_date": {d: full(main_[main_.date == d]) for d in list(DATES)[:4]}, "march": full(march), "count": count, "passed": passed, "show": show,
     }
     m = json.loads((ROOT / "results/metrics.json").read_text())
     m["rain_cases"] = out
     (ROOT / "results/metrics.json").write_text(json.dumps(m, indent=1))
-    keep = {"settings": out["settings"], "show": show, "march": out["march"]["range"][0] > 0, "names": NAMES,
-            "tests": {r: {x: {"winters": v["winters"], **{k: round(v[k], 1) for k in ("method", "outlook") if k in v}} for x, v in d.items()} for r, d in regions.items()}}
+    keep = {"settings": out["settings"], "names": NAMES, "dates": {d: DATES[d] for d in four}, "flows": LEVELS, "tests": brief_tests, "show": show}
     (ROOT / "data/rain_tests.json").write_text(json.dumps(keep, indent=1))
-    brief = lambda v: f"{v['winters']} winters ({v['winters_better']} better), {v['method']} against {v['outlook']}: {v['better_by']:.0%} {v['range']}; holds {v['likely_range_holds']:.0%} (outlook {v['outlook_range_holds']:.0%}); high by {v['middle_too_high_by']}; {v['rivals']}; than tuned rule {v['better_than_tuned_rule']:.0%} {v['better_than_tuned_rule_range']}" if "method" in v else str(v)  # noqa: E731
+    brief = lambda v: f"{v['winters']} winters ({v['winters_better']} better), {v['method']} against {v['outlook']}: {v['better_by']:.0%} {v['range']}; holds {v['likely_range_holds']:.0%} (outlook {v['outlook_range_holds']:.0%}); high by {v['middle_too_high_by']}; MIDDLE {v['middle_number']} {v['middle_number_rivals']} {v['middle_number_than_tuned_rule']}; {v['rivals']}; than tuned rule {v['better_than_tuned_rule']:.0%} {v['better_than_tuned_rule_range']}" if "method" in v else str(v)  # noqa: E731
     print(json.dumps(out["settings"]), out_of)
     for k, v in [("all", out["all"]), *out["england"].items(), ("under 70", out["under_70_with_the_driest"]), ("march", out["march"]), *out["by_date"].items(),
-                 *[(f"{s} {x}", v) for s, d in out["by_speed"].items() for x, v in d.items()], *[(f"{r} {x} {show[r][x]} {v.get('which')} {v.get('winters_by_date')}", v) for r, d in regions.items() for x, v in d.items()]]:
-        print(k, "|", brief(v), "| nearby", {a: (b["better_by"], b["range"]) for a, b in v.get("nearby_settings", {}).items()})
+                 *[(f"{s} {x}", v) for s, d in out["by_speed"].items() for x, v in d.items()], *[(f"{r} {x} {passed[r][x]['whole']} {v.get('which')} {v.get('winters_by_date')}", v) for r, d in regions.items() for x, v in d.items()]]:
+        print(k, "|", brief(v), "| nearby", {a: tuple(b.values()) for a, b in v.get("nearby_settings", {}).items()})
+    for r, d in regions.items():
+        for x, v in d.items():
+            if passed[r][x]["whole"] in ("yes", "not steady"):
+                print(r, x, passed[r][x])
+                for a, b in [*v["by_kind"].items(), *v["by_date"].items(), *v["by_flow"].items(), *[(f"{d_} {q}", z) for d_, f in v["by_date_and_flow"].items() for q, z in f.items()]]:
+                    print("  ", a, b.get("middle_number"), "score", b.get("score", {}).get("better_by"), b.get("score", {}).get("range"))
+    print(count)
 
 
 if __name__ == "__main__":
