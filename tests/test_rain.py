@@ -89,22 +89,24 @@ def test_a_line_is_shown_only_where_every_group_passed():
                         assert ok == (m["show"][region][x][d][q][s] == "yes"), (region, x, d, q, s)
                         if ok:
                             shown.add((region, x, d, q, s))
+                            own = v["by_date_flow_and_kind"][d][q][s]  # the line quotes this group, which has to pass as well
+                            assert clearly(own) and t["tests"][region][x]["quoted"][d][q][s] == [own["middle_number"][n] for n in ("line", "outlook", "winters")]
     # README, METHOD, the page and the picture say in words that this is all there is
     assert shown == {("SWEP", "80", "1 November", q, "middle") for q in ("q20", "q30")}
     assert m["count"]["lines_that_pass_in_their_region"] == 1 and m["count"]["groups_shown_for_some_river"] == 2
 
 
 def test_the_miss_in_the_sentence_is_that_of_the_middle_number():
-    """The middle number as the tool prints it, asked for the test winters themselves with only the winters before them, against the real days."""
+    """The middle number as the tool prints it, asked for the test winters themselves with only the winters before them, against the real days. Only rivers of the kind the line is shown on."""
     from farm_reservoirs.model import SEASON_LAST, replay, state
 
     t, m = tables.rain_tests(), metrics()["rain_cases"]
     g = tables.gauges().join(tables.regions())
     day, mine, outlook = t["dates"]["1 November"], [], []
     rain, first = tables.rain("SWEP")
-    for row in np.flatnonzero(g.region == "SWEP"):
+    for row in np.flatnonzero((g.region == "SWEP") & g.kind.between(3, 6)):
         r, a = g.iloc[row], tables.winters(row)[0][: len(rain)]
-        s, ok = t["settings"]["slow" if r.kind < 3 else "fast" if r.kind > 6 else "middle"], np.isfinite(a).all(1)
+        s, ok = t["settings"]["middle"], np.isfinite(a).all(1)
         fell = rain[:, day + 1 : SEASON_LAST + 1].sum(1)
         for w in range(2014 - first, len(rain)):
             if not ok[w] or not 0.7 <= fell[w] / fell[:w].mean() < 0.9:
@@ -115,10 +117,10 @@ def test_the_miss_in_the_sentence_is_that_of_the_middle_number():
             real = (a[w, day + 1 : SEASON_LAST + 1] > np.log(r.q30)).sum()
             mine.append(abs(int(weighted_quantile((x > np.log(r.q30)).sum(1), u, 0.5) + 0.5) - real))
             outlook.append(abs(int(np.median((ahead > np.log(r.q30)).sum(1)) + 0.5) - real))
-    want = m["by_region"]["SWEP"]["80"]["by_date_and_flow"]["1 November"]["q30"]["middle_number"]
-    assert [round(float(np.mean(mine)), 1), round(float(np.mean(outlook)), 1)] == [want["line"], want["outlook"]] == t["tests"]["SWEP"]["80"]["by_date_and_flow"]["1 November"]["q30"]
+    want = m["by_region"]["SWEP"]["80"]["by_date_flow_and_kind"]["1 November"]["q30"]["middle"]["middle_number"]
+    assert [round(float(np.mean(mine)), 1), round(float(np.mean(outlook)), 1)] == [want["line"], want["outlook"]]
     text = ask(early(), NOVEMBER)["cases"][1]["text"]
-    assert f"the middle number was {want['line']:.1f} days from what happened on average, and that of the outlook above {want['outlook']:.1f}." in text and f"In the {want['winters']} test winters" in text
+    assert f"on rivers like this one, neither slow nor fast, the middle number was {want['line']:.1f} days from what happened on average, and that of the outlook above {want['outlook']:.1f}." in text and f"In the {want['winters']} test winters" in text
 
 
 NOVEMBER = dt.date(2026, 11, 10)
@@ -211,8 +213,11 @@ def test_the_words_have_the_numbers_of_the_results():
     page, n, by, count, middle = (ROOT / "docs/index.html").read_text(), rain["not_in_a_case"], rain["by_region"], rain["count"], long["middle_number"]
     south_west = by["SWEP"]["80"]
     for q, share in (("q20", 20), ("q30", 30)):  # the groups that are shown, see test_a_line_is_shown_only_where_every_group_passed
-        v = south_west["by_date_and_flow"]["1 November"][q]["middle_number"]
+        v, every = south_west["by_date_flow_and_kind"]["1 November"][q]["middle"]["middle_number"], south_west["by_date_and_flow"]["1 November"][q]["middle_number"]
         assert f"passed {share}% of the year | {v['winters']} | {v['line']:.1f} | {v['outlook']:.1f} | {pct(v)} |" in readme
+        assert f"{v['line']:.1f} {'days ' if q == 'q20' else ''}against {v['outlook']:.1f} at the" in method and f"{every['line']:.1f} against {every['outlook']:.1f}" in method
+    dry = [rain["passed"][r][x]["whole"] for r in by for x in ("80", "60")]
+    assert (len(dry), sum(a != "few winters" for a in dry), dry.count("yes")) == (10, 4, 1) and "Of the ten dry cases (about 80% and 60%, five regions each) four could be tested, and this one passed" in readme
     for text in (readme, method):
         for want in (against(middle), f"{middle['better_by']:.0%} closer (range {middle['range'][0]:.0%} to {middle['range'][1]:.0%})", f"{middle['winters_better']} of {middle['winters']} winters", f"held {long['likely_range_holds']:.0%}",
                      against(by["SEEP"]["60"]["middle_number"])):

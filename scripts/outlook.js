@@ -106,8 +106,8 @@ function rainCases(rain, where, river, iso, now, handsOff, keep, fade) {
       return n;
     });
     const [lo, mid, hi] = weightedQuantile(days, w, [0.1, 0.5, 0.9]).map(v => Math.floor(v + 0.5)), mm = Math.floor(usual * part / 10 + 0.5) * 10;
-    const [line, other] = m.by_date_and_flow[date][flow].map(v => v.toFixed(1));
-    return { percent: +key, shown: true, days: [lo, mid, hi], text: `${head} ${fill(W.shown, { mm, region: R.name, middle: mid, left, low: lo, high: hi, winters_on_date: m.winters_by_date[date], date, line, outlook: other })}` };
+    const [line, other, n] = m.quoted[date][flow][where.kind];
+    return { percent: +key, shown: true, days: [lo, mid, hi], text: `${head} ${fill(W.shown, { mm, region: R.name, middle: mid, left, low: lo, high: hi, n, date, kind: W.kinds[where.kind], line: line.toFixed(1), outlook: other.toFixed(1) })}` };
   });
   const any = cases.some(c => c.shown), note = (any ? '' : W.none) + fill(W.note, { since: dayAfter(iso) }) + (any ? W.hindsight + (where.near ? fill(W.near, { name: R.name }) : '') : '');
   return { region: R.name, cases, note };

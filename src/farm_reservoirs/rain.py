@@ -31,8 +31,8 @@ WHY_NOT = {
     "not at this date and flow": _NOT + "for questions asked around {date} at a hands-off flow like yours.",
 }
 SHOWN = (
-    "(some {mm} mm in the {region}): {middle} of the {left} days above your hands-off flow (likely {low} to {high}). In the {winters_on_date} test winters that had that much rain, asked around {date} at a "
-    "hands-off flow like yours, the middle number was {line} days from what happened on average, and that of the outlook above {outlook}."
+    "(some {mm} mm in the {region}): {middle} of the {left} days above your hands-off flow (likely {low} to {high}). In the {n} test winters that had that much rain, asked around {date} at a "
+    "hands-off flow like yours on {kind}, the middle number was {line} days from what happened on average, and that of the outlook above {outlook}."
 )
 NONE = "No rain line passed our test for a question like this one, so there is only the outlook above. It counts every past winter alike, wet or dry. "
 NOT_THEIRS = (
@@ -77,9 +77,9 @@ def rain_cases(gauge: str, kind: int, ahead: np.ndarray, years: np.ndarray, day:
             x, w = rain_case(ahead, share, case, s["pull"], s["lag"], s["width"])
             lo, mid, hi = (int(v + 0.5) for v in weighted_quantile((x > log_hands_off).sum(1), w, [0.1, 0.5, 0.9]))
             mm = int(usual_mm * case / 10 + 0.5) * 10
-            line, outlook = m["by_date_and_flow"][date][t["flows"][band]]
+            line, outlook, n = m["quoted"][date][t["flows"][band]][speed]
             row |= {"shown": True, "rain_mm": mm, "days_above_hands_off": {"middle": mid, "likely_range": [lo, hi]}, "days_from_what_happened_in_the_test": {"this_line": line, "outlook": outlook},
-                    "text": f"{start} " + SHOWN.format(mm=mm, region=name, middle=mid, left=SEASON_LAST - day, low=lo, high=hi, winters_on_date=m["winters_by_date"][date], date=date, line=f"{line:.1f}", outlook=f"{outlook:.1f}")}
+                    "text": f"{start} " + SHOWN.format(mm=mm, region=name, middle=mid, left=SEASON_LAST - day, low=lo, high=hi, n=n, date=date, kind=KINDS[speed], line=f"{line:.1f}", outlook=f"{outlook:.1f}")}
         out.append(row)
     any_shown = any(c["shown"] for c in out)
     note = ("" if any_shown else NONE) + NOT_THEIRS.format(since=_long(since)) + (HINDSIGHT + (NEAR.format(name=name) if where.km_to_line < 10 else "") if any_shown else "")

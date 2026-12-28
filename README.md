@@ -62,7 +62,7 @@ How much closer it is than the usual winter, with the range we would expect from
 
 ## If the rest of the winter is dry
 
-**From 17 November on we cannot say it better than the outlook does, so for the rest of this winter the tool shows no rain line.** It gives the reason for your gauge instead.
+**From 17 November on the tool shows no rain line, because none passed our test against the outlook. So there is none for the rest of this winter.** It gives the reason for your gauge instead.
 
 We built one line each for a rest of winter with about 100%, 80% and 60% of usual rain, and tested them on the test winters that really had that much rain. That is hindsight: it tests the what-if, not
 whether anybody can know the rain. **These are not the Environment Agency's cases**: its 60, 80 and 100 per cent are for the whole winter, November to March, and ours are for the rest of it, from the date you ask.
@@ -73,10 +73,12 @@ Office rain regions, three cases each) one passed in its region, and only early 
 
 | South west region, about 80% of usual rain, asked from 1 to 16 November, rivers neither slow nor fast | Test winters like it | Middle number, days from what happened | The outlook's | Gain |
 |---|---|---|---|---|
-| Hands-off flow near the one passed 20% of the year | 3 | 15.8 | 28.4 | 44% (33% to 54%) |
-| Hands-off flow near the one passed 30% of the year | 3 | 16.2 | 27.5 | 41% (22% to 48%) |
+| Hands-off flow near the one passed 20% of the year | 3 | 11.3 | 23.8 | 53% (51% to 57%) |
+| Hands-off flow near the one passed 30% of the year | 3 | 12.5 | 24.9 | 50% (32% to 59%) |
 
-Three winters are few, and the days are over all rivers of the region.
+The days are for those rivers only. Three winters are few, so the true gain could well lie outside these ranges.
+
+Of the ten dry cases (about 80% and 60%, five regions each) four could be tested, and this one passed. The other six had fewer than three test winters like them.
 
 - **The 60% line is shown nowhere.** Only one or two of the twelve test winters were that dry in any region. In the south east, which had two, the line was worse than the outlook: 14.6 days from what happened, against 12.5.
 - **In the central region, which holds most of East Anglia, no line passed.**
@@ -124,7 +126,7 @@ If the rest of the winter is dry, with about 80% of usual rain: not shown. In th
 Early in November one can be shown in the south west. For Greenham on the River Tone, on 10 November 2026 with a hands-off flow of 1.0 m3/s and the river at 0.284 (made-up figures):
 
 ```
-If the rest of the winter is dry, with about 80% of usual rain (some 400 mm in the south west region): 56 of the 141 days above your hands-off flow (likely 36 to 86). In the 3 test winters that had that much rain, asked around 1 November at a hands-off flow like yours, the middle number was 16.2 days from what happened on average, and that of the outlook above 27.5.
+If the rest of the winter is dry, with about 80% of usual rain (some 400 mm in the south west region): 56 of the 141 days above your hands-off flow (likely 36 to 86). In the 3 test winters that had that much rain, asked around 1 November at a hands-off flow like yours on rivers like this one, neither slow nor fast, the middle number was 12.5 days from what happened on average, and that of the outlook above 24.9.
 ```
 
 Licences often give megalitres a day: add `--unit mld`. Put `--json` before the command to get every number.

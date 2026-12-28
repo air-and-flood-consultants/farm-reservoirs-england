@@ -305,11 +305,12 @@ def main():
             res["by_flow"] = {q: two(k[k.level == q]) for q in LEVELS}
             res["by_kind"] = {s: two(k[k.speed == s]) for s in KINDS}
             res["by_date_and_flow"] = {d: {q: two(k[(k.date == d) & (k.level == q)]) for q in LEVELS} for d in four}
+            res["by_date_flow_and_kind"] = {d: {q: {s: two(k[(k.date == d) & (k.level == q) & (k.speed == s)]) for s in KINDS} for q in LEVELS} for d in four}  # what a line quotes
             v = verdicts(k, res["nearby_settings"])
             regions[reg][lab(x)], show[reg][lab(x)] = res, v.pop("show")
             passed[reg][lab(x)] = v
             brief_tests[reg][lab(x)] = {"winters": res["winters"], "whole": v["whole"], "winters_by_date": res["winters_by_date"], "middle_number": [res["middle_number"]["line"], res["middle_number"]["outlook"]],
-                                        "by_date_and_flow": {d: {q: [z["middle_number"]["line"], z["middle_number"]["outlook"]] for q, z in f.items() if "middle_number" in z} for d, f in res["by_date_and_flow"].items()}}
+                                        "quoted": {d: {q: {s: [z["middle_number"][n] for n in ("line", "outlook", "winters")] for s, z in e.items() if "middle_number" in z} for q, e in f.items()} for d, f in res["by_date_flow_and_kind"].items()}}
     each = [(r, x, d, q) for r in FULL for x in show[r] for d in four for q in LEVELS]
     alone = [passed[r][x]["alone"][d][q] for r, x, d, q in each]
     count = {"lines": len(FULL) * len(CASES), "lines_that_pass_in_their_region": sum(v["whole"] == "yes" for d in passed.values() for v in d.values()), "groups": len(each),

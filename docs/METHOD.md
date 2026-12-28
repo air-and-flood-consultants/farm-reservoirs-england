@@ -113,6 +113,9 @@ So over all of England no case has a middle number that is clearly closer than t
    Date and flow are the nearest tested ones. A flow above the highest or below the lowest tested one by more than half the step to the next gets no line. The south west at 80%, the only line left, passed for 1 November (used from 1 to 16 November), for the two highest
    flows, and on rivers that are neither slow nor fast. From 1 January its middle number was 7.3 days from what happened, against 7.1 for the outlook. At the flow passed for 70% of the year it was clearly worse.
 
+The days that a shown line quotes are those of its own group: the same region, date, flow and kind of river. For the two groups that are shown they were 11.3 days against 23.8 at the flow passed 20% of the year, and 12.5 against 24.9 at the one passed 30%. Both groups pass on
+their own too, over three winters each. Over slow, in between and fast rivers together the figures are 15.8 against 28.4, and 16.2 against 27.5.
+
 Why not judge each date and flow alone? There are 240 such groups, and 88 have three winters or more. With three winters a pass only means that all three were better, which luck does one time in eight. 7 groups pass alone, 2 pass every step.
 
 **A second look, added after these results.** It decides nothing that the tool shows. All winters since 1990/91 were cut into three blocks of twelve. For each block every setting, `keep` and `fade` too, was chosen on the
