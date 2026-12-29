@@ -55,6 +55,9 @@ def main(argv=None) -> int:
         v = r["reservoir"]
         print(f"Chance of pumping the {v['still_needed_m3']:,.0f} m3 you still need at {v['pump_m3_a_day']:,.0f} m3 a day: {v['chance_of_filling']:.0%}. In a usual winter: {v['chance_in_a_usual_winter']:.0%}.")
         print(f"Middle outcome: {v['share_filled']['middle']:.0%} of it. One winter in ten: {v['share_filled']['poor_winter']:.0%} or less.")
+    for c in r["if_the_rest_of_the_winter_is"]["cases"]:
+        print(c["text"])
+    print(r["if_the_rest_of_the_winter_is"]["note"])
     print(r["how_sure"])
     print(r["note"])
     return 0

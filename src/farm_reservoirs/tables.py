@@ -41,6 +41,30 @@ def _packed():
     return z["delta"], int(z["first"])
 
 
+@lru_cache(maxsize=1)
+def regions() -> pd.DataFrame:
+    """The Met Office rain region of each gauge, and its distance from the nearest line between two regions."""
+    return pd.read_csv(_data() / "regions.csv").set_index("id")
+
+
+@lru_cache(maxsize=1)
+def _rain():
+    z = np.load(_data() / "rain.npz")
+    return z["hundredths"], [str(r) for r in z["regions"]], int(z["first"])
+
+
+def rain(region: str) -> tuple[np.ndarray, int]:
+    """Daily rain in mm from 30 September to 31 March for one region, a row for each past winter, and the year the first one starts in."""
+    a, names, first = _rain()
+    return a[names.index(region)] / 100, first
+
+
+@lru_cache(maxsize=1)
+def rain_tests() -> dict:
+    """Settings of the three rain cases, their test, and in which regions each one may be shown."""
+    return json.loads((_data() / "rain_tests.json").read_text())
+
+
 def winters(row: int) -> tuple[np.ndarray, int]:
     """Log of daily flow in m3/s for one gauge: a row for each winter, missing days as nan, and the year the first winter starts in."""
     delta, first = _packed()

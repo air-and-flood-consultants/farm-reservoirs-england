@@ -60,6 +60,32 @@ How much closer it is than the usual winter, with the range we would expect from
 - **The likely range is about right.** It should hold 80% of the time. It held 85% of the time, and 78% after a very dry start.
 - **Giving every river its own settings did not help.** The gain was 20% against 20%, so rivers of the same kind share them.
 
+## If the rest of the winter is dry
+
+**From 17 November on the tool shows no rain line, because none passed our test against the outlook. So there is none for the rest of this winter.** It gives the reason for your gauge instead.
+
+We built one line each for a rest of winter with about 100%, 80% and 60% of usual rain, and tested them on the test winters that really had that much rain. That is hindsight: it tests the what-if, not
+whether anybody can know the rain. **These are not the Environment Agency's cases**: its 60, 80 and 100 per cent are for the whole winter, November to March, and ours are for the rest of it, from the date you ask.
+We give no chance for any of them.
+
+A line is shown only where it was clearly closer to what happened than the outlook, for questions like yours: the same rain region, kind of river, time of the winter and size of hands-off flow. Of 15 lines (five Met
+Office rain regions, three cases each) one passed in its region, and only early in November:
+
+| South west region, about 80% of usual rain, asked from 1 to 16 November, rivers neither slow nor fast | Test winters like it | Middle number, days from what happened | The outlook's | Gain |
+|---|---|---|---|---|
+| Hands-off flow near the one passed 20% of the year | 3 | 11.3 | 23.8 | 53% (51% to 57%) |
+| Hands-off flow near the one passed 30% of the year | 3 | 12.5 | 24.9 | 50% (32% to 59%) |
+
+The days are for those rivers only. Three winters are few, so the true gain could well lie outside these ranges.
+
+Of the ten dry cases (about 80% and 60%, five regions each) four could be tested, and this one passed. The other six had fewer than three test winters like them.
+
+- **The 60% line is shown nowhere.** Only one or two of the twelve test winters were that dry in any region. In the south east, which had two, the line was worse than the outlook: 14.6 days from what happened, against 12.5.
+- **In the central region, which holds most of East Anglia, no line passed.**
+- **A second look, added after these results**, went over every winter since 1990/91, each scored with settings chosen on other winters. There the middle number of the 60% line was 12.6 days from what happened, against 20.5 for
+  the outlook. That is 39% closer (range 25% to 46%), and it was better in 15 of 17 winters, though its likely range held 71% of the time and not 80%. So it looks promising, but it did not pass the rule we had set beforehand, and
+  we do not show it.
+
 ## Use it
 
 Not a programmer? The [map](https://air-and-flood-consultants.github.io/farm-reservoirs-england/) needs nothing installed. Pick your gauge and type in your licence. The rest is for whoever looks after your data.
@@ -91,6 +117,18 @@ Chance of pumping the 80,000 m3 you still need at 2,000 m3 a day: 3%. In a usual
 Middle outcome: 22% of it. One winter in ten: 1% or less.
 ```
 
+Then come three lines for the rain. At this time of the winter each says why it is not shown. At Stapleford, for example:
+
+```
+If the rest of the winter is dry, with about 80% of usual rain: not shown. In the central region it was not clearly better than the outlook above in the 6 test winters that had that much rain.
+```
+
+Early in November one can be shown in the south west. For Greenham on the River Tone, on 10 November 2026 with a hands-off flow of 1.0 m3/s and the river at 0.284 (made-up figures):
+
+```
+If the rest of the winter is dry, with about 80% of usual rain (some 400 mm in the south west region): 56 of the 141 days above your hands-off flow (likely 36 to 86). In the 3 test winters that had that much rain, asked around 1 November at a hands-off flow like yours on rivers like this one, neither slow nor fast, the middle number was 12.5 days from what happened on average, and that of the outlook above 24.9.
+```
+
 Licences often give megalitres a day: add `--unit mld`. Put `--json` before the command to get every number.
 
 ### With an AI assistant
@@ -115,7 +153,8 @@ If you know of one, please open an issue and we will link to it.
 
 ## Limits
 
-- **It does not forecast rain.** Every past winter counts as equally likely.
+- **It does not forecast rain.** In the outlook every past winter counts as equally likely. The rain lines say what if, not what will be.
+- **A rain region is large.** The rain at your river can differ from the region's. We read the regions from a small Met Office picture, so a line between two of them can be some 10 km out. The tool says when a gauge is that close.
 - **Your licence and the Environment Agency's notices decide, not this tool.** A licence can use another gauge, another measure than the daily mean, a daily and yearly limit, or other dates.
 - **It works from 1 October to 24 March.** It was tested for 1 November to 1 February.
 - **Winters since 1990 stand for this one.** If the climate has moved on, the record lags behind.
@@ -134,10 +173,22 @@ pip install -e ".[build,test]"
 python scripts/fetch_flows.py --raw <folder>
 ```
 ```bash
+python scripts/fetch_rain.py --raw <folder>
+```
+```bash
 python scripts/build_data.py --raw <folder>
 ```
 ```bash
+python scripts/build_rain.py --raw <folder>
+```
+```bash
 python scripts/evaluate.py
+```
+```bash
+python scripts/evaluate_rain.py
+```
+```bash
+python scripts/evaluate_rain_long.py
 ```
 ```bash
 python scripts/make_map.py
@@ -150,5 +201,5 @@ The first step takes about half an hour, because the service asks for one reques
 
 ## Licence
 
-Code: Apache 2.0. Data: Open Government Licence v3.0, see [DATA-LICENCES.md](DATA-LICENCES.md). Made by [Air & Flood Consultants](https://www.airandfloodconsultants.co.uk), who write flood
+Code: Apache 2.0. Data: Open Government Licence, see [DATA-LICENCES.md](DATA-LICENCES.md). Made by [Air & Flood Consultants](https://www.airandfloodconsultants.co.uk), who write flood
 risk and drainage reports.

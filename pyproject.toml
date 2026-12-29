@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "farm-reservoirs-england"
-version = "0.1.0"
+version = "0.2.0"
 description = "Will the river let a farm reservoir fill this winter? Days left to pump at your hands-off flow, for river gauges across England"
 readme = "README.md"
 license = "Apache-2.0"
@@ -14,7 +14,7 @@ dependencies = ["numpy>=1.26", "pandas>=2.1"]
 
 [project.optional-dependencies]
 mcp = ["mcp>=2,<3"]
-build = ["requests>=2.31", "pyproj>=3.6"]
+build = ["requests>=2.31", "pyproj>=3.6", "shapely>=2.0"]
 test = ["pytest"]
 
 [project.scripts]

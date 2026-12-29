@@ -3,7 +3,8 @@ message: "If you use this tool, please cite it."
 title: "farm-reservoirs-england: will the river let a farm reservoir fill this winter?"
 authors:
   - name: "Air & Flood Consultants"
-version: 0.1.0
-date-released: 2026-12-23
+version: 0.2.0
+date-released: 2026-12-28
 license: Apache-2.0
+keywords: [farm reservoirs, irrigation, water abstraction, hands-off flow, river flow, winter rainfall, drought, England]
 repository-code: "https://github.com/air-and-flood-consultants/farm-reservoirs-england"
